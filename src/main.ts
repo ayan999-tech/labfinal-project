@@ -84,7 +84,11 @@ class Session {
 class Public {
   @Get("health") async health() {
     await db.query("SELECT 1");
-    return { ok: true, node: hostname() };
+    return {
+      ok: true,
+      node: hostname(),
+      release: process.env.RELEASE_ID || "local",
+    };
   }
   @Get("metrics")
   @Header("Content-Type", "text/plain; version=0.0.4")

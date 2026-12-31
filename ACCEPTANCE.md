@@ -1,17 +1,17 @@
-﻿# Nereid | 241872 | Local acceptance
+# Nereid | 241872 | Local acceptance
 
-The local application passed the final rehearsal. The full course release is partial. No private remote was configured and no external publication or submission was made.
+The local application passed the final rehearsal. The full course release is partial. The repository is public at the owner's request. This differs from the private visibility in the exam brief.
 
 ## Startup
 
 Start Docker Desktop in Linux container mode. Run from Nereid in PowerShell with Node 22.12+ or 24 available. The Windows workstation already has .env and the image. For a clean extraction only, initialize them first.
 
     if (!(Test-Path .env)) { node scripts/setup.cjs }
-    docker build -t nereid:frontend .
+    docker build --build-arg RELEASE_ID=241872-rc2 -t nereid:rc2 .
 
 For each start use
 
-    $env:IMAGE="nereid:frontend"
+    $env:IMAGE="nereid:rc2"
     $env:EDGE_PORT="18080"
     docker compose -p nereidlab up -d --no-build --wait
     Invoke-RestMethod http://127.0.0.1:18080/health
@@ -42,7 +42,7 @@ The last command needs Google Chrome. It creates a new test dive. For native loc
 
 Implementation assistance was provided by Codex. The student owns review and the individual defence. Definition of done for course release includes current tests, student review, independent feedback, reviewed pull request, approved deployment, replay and rollback verification. This local table does not document an external review.
 
-The local deployed Docker image was built from the application at 29adc64. Its inspected image ID is sha256:c8acd4b504f7919f2bd62df4275e67d94ab6f4c1efc32a20513b96013944bb02. The acceptance tag adds tests, reporting and evidence. It is not a registry digest or remote promotion.
+The previous Docker image was built from the application at 29adc64. Its inspected image ID is sha256:c8acd4b504f7919f2bd62df4275e67d94ab6f4c1efc32a20513b96013944bb02. The acceptance tag adds tests, reporting and evidence. It is not a registry digest or remote promotion.
 
 Final UI dive ui-1798713146341 reached Published v20. A direct PostgreSQL query returned 20 decisions and 20 distinct keys. The browser reopened the publication and matched its full export. The API test check-1798713090368 persisted at v3 in native PostgreSQL with migrations 1 and 2. Authentication, role denial, invalid body, concurrent launch, idempotency, version history and two-connection locking passed. The production build, type check, formatting and targeted browser checks passed. Earlier unit suite result was 32/32. The final pass did not repeat the full historical suite.
 
@@ -53,6 +53,12 @@ Final UI dive ui-1798713146341 reached Published v20. A direct PostgreSQL query 
 - A low RMS alone can hide an out-of-tolerance observation. Ordered distinct peaks and six individual limits determine admissibility. An independent enumeration using both exported publications agreed with all locations, delays and RMS values. Revisit the constant sound-speed assumption after independent calibration.
 - The final audit found that replay checked journal snapshots but ignored a changed top-level score. The revised script rejected a copy with score 999 at version 20 and accepted the unchanged record. No official evidence was edited.
 
-## Outstanding
+## RC2 verification
 
-The independent user observation, student self-review and viva cannot be supplied by automated tests. No external board history, reviewed PR, registry push, approved staging/exam promotion or image rollback was verified. The backup exercise used another database on the same server. A separate-instance restore, an upgrade rehearsal with populated legacy data, a maximum-size campaign benchmark and an explicit Redis outage test remain unverified. The Docker build reported three moderate dependency advisories. No forced dependency upgrades were made. See BACKEND.md and FRONTEND.md for operational evidence and reproduction commands.
+The candidate image is sha256:485bc5a95e2601c9edecd836711b1d035fd834a693f234dbe83eb74e22b52712. Health reports 241872-rc2 on the local Compose stack. Chrome rehearsal ui-1798714244278 passed after the test waited for the Send TX control before requesting the outage preview. The original timing issue was a race with the Ready screen.
+
+- ops/drill.json records the upgrade of a populated starter schema, Redis downtime and reconnection, an invalid candidate deployment, recovery on the previous image and a separate PostgreSQL container restore. Replay of the restored publication matched v20, 107 points and Delayed.
+- Run node --env-file=.env scripts/drill.cjs on the original workstation with both local images, Docker, the nereidlab deployment and the recorded publication. The drill uses temporary containers and a read-only dump of the deployment.
+- ops/maximum.json records all four nodes, six packets, 24 energy and 12 windows. Exact advice evaluated 110822 states in 915.59 ms at 105500 KiB process peak. TX scored 118.592 expected points against greedy 107.505. This is one maximum-size case, not a worst-case upper bound.
+- npm audit identified three moderate advisories. Trivy reported 2 critical and 47 high findings before the runtime change. After removing bundled npm from the runtime and upgrading the Alpine layer, the candidate had 4 medium and 1 low finding. See ops/audit.json and ops/trivy-*.json.
+- See [board](BOARD.md), [review](https://github.com/ayan999-tech/labfinal-project/pull/5) and [viva guide](VIVA.md). Independent feedback, external approval, signed-off promotion, student review and viva remain human or infrastructure dependencies.

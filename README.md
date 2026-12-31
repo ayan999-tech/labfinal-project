@@ -1,4 +1,8 @@
-# NEREID | CS-301L
+# Nereid | Mission control
+
+[Start the assessed stack](ACCEPTANCE.md) | [Agile board](BOARD.md) | [Viva practice](VIVA.md) | [Report](241872.pdf) | [Release review](https://github.com/ayan999-tech/labfinal-project/pull/5)
+
+Use the RC2 commands in ACCEPTANCE.md for the current Docker deployment. The earlier profiles below document the starter and the original local rehearsal.
 
 **For the assessed PostgreSQL backend see [BACKEND.md](BACKEND.md).** The SQL.js instructions below describe the inherited standalone profile.
 

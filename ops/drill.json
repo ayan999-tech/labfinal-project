@@ -1,0 +1,19 @@
+{
+  "started": "2026-12-31T10:49:13.647Z",
+  "prefix": "nereid-check-1798714153646",
+  "stable": "sha256:c8acd4b504f7919f2bd62df4275e67d94ab6f4c1efc32a20513b96013944bb02",
+  "migration": "1,2",
+  "cache": "v1 warm, offline send and receipt, retry returned original, v3 cached after recovery",
+  "candidate": "sha256:485bc5a95e2601c9edecd836711b1d035fd834a693f234dbe83eb74e22b52712",
+  "rollback": "Invalid signing configuration exited 1. Prior image and settings restored. Original JWT read v3 and energy 16.",
+  "restore": {
+    "source": "3d9b43530f0a",
+    "target": "97fbd7ce1421",
+    "id": "ui-1798713146341",
+    "bytes": 28110,
+    "version": 20,
+    "score": 107,
+    "verdict": "Delayed"
+  },
+  "finished": "2026-12-31T10:49:36.303Z"
+}
