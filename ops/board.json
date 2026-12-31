@@ -27,7 +27,7 @@
     {
       "type": "timeseries",
       "id": 2,
-      "title": "HTTP responses per second",
+      "title": "Responses per replica and status",
       "gridPos": {
         "x": 12,
         "y": 0,
@@ -40,7 +40,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (status) (rate(nereid_http_seconds_count[2m]))",
+          "expr": "sum by (instance,status) (rate(nereid_http_seconds_count[2m]))",
           "refId": "A"
         }
       ]
@@ -48,7 +48,7 @@
     {
       "type": "timeseries",
       "id": 3,
-      "title": "Read paths per second",
+      "title": "Cache hit ratio",
       "gridPos": {
         "x": 0,
         "y": 8,
@@ -61,7 +61,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (result) (rate(nereid_cache_reads_total[2m]))",
+          "expr": "sum(rate(nereid_cache_reads_total{result=\"hit\"}[2m])) / sum(rate(nereid_cache_reads_total[2m]))",
           "refId": "A"
         }
       ]
@@ -69,7 +69,7 @@
     {
       "type": "timeseries",
       "id": 4,
-      "title": "Decisions per second",
+      "title": "Accepted decisions per second",
       "gridPos": {
         "x": 12,
         "y": 8,
@@ -103,7 +103,7 @@
       },
       "targets": [
         {
-          "expr": "up{dive=\"nereid\"}",
+          "expr": "up{job=\"nereid\"}",
           "refId": "A"
         }
       ]
@@ -111,7 +111,7 @@
     {
       "type": "timeseries",
       "id": 6,
-      "title": "Resident memory in bytes",
+      "title": "HTTP 5xx fraction",
       "gridPos": {
         "x": 12,
         "y": 16,
@@ -124,7 +124,7 @@
       },
       "targets": [
         {
-          "expr": "process_resident_memory_bytes{dive=\"nereid\"}",
+          "expr": "(sum(rate(nereid_http_seconds_count{status=~\"5..\"}[2m])) or vector(0)) / sum(rate(nereid_http_seconds_count[2m]))",
           "refId": "A"
         }
       ]

@@ -1,0 +1,338 @@
+{
+  "janus": {
+    "action": "TX",
+    "expected": 105.71799702038624,
+    "baseline": 77.59076190562111,
+    "trace": 0.9870464930749813,
+    "explored": 49962,
+    "ms": 238.89699999999993,
+    "processPeakKiB": 127396,
+    "choices": [
+      {
+        "packet": "TX",
+        "cost": 1,
+        "q": 0.9821893087384026,
+        "success": 105.9642821667096,
+        "failure": 92.1363435030155,
+        "nextSuccess": "WAIT",
+        "nextFailure": "M",
+        "expected": 105.71799702038624,
+        "baseline": 77.59076190562111,
+        "trace": 0.9870464930749813
+      },
+      {
+        "packet": "LOG",
+        "cost": 1,
+        "q": 0.9821893087384026,
+        "success": 99.23518596659423,
+        "failure": 92.1363435030155,
+        "nextSuccess": "WAIT",
+        "nextFailure": "M",
+        "expected": 99.1087506751607,
+        "baseline": 76.17942728378695,
+        "trace": 0.8632539990191294
+      },
+      {
+        "packet": "WAIT",
+        "cost": 0,
+        "q": 1,
+        "success": 98.73969637762136,
+        "failure": 98.73969637762136,
+        "nextSuccess": "M",
+        "nextFailure": null,
+        "expected": 98.73969637762136,
+        "baseline": 82.08072834443651,
+        "trace": 0.9564615026728001
+      }
+    ]
+  },
+  "mirror": {
+    "action": "TX",
+    "expected": 46.90228948082689,
+    "baseline": 45.728460047421756,
+    "trace": 0.49752886615583836,
+    "explored": 421,
+    "ms": 1.272899999999936,
+    "processPeakKiB": 127396,
+    "choices": [
+      {
+        "packet": "TX",
+        "cost": 1,
+        "q": 0.9821893087384026,
+        "success": 47.131483715637025,
+        "failure": 34.263132260670176,
+        "nextSuccess": "B",
+        "nextFailure": "ICE",
+        "expected": 46.90228948082689,
+        "baseline": 45.728460047421756,
+        "trace": 0.49752886615583836
+      },
+      {
+        "packet": "WAIT",
+        "cost": 0,
+        "q": 1,
+        "success": 34.263132260670176,
+        "failure": 34.263132260670176,
+        "nextSuccess": "ICE",
+        "nextFailure": null,
+        "expected": 34.263132260670176,
+        "baseline": 25.693360377315653,
+        "trace": 0
+      },
+      {
+        "packet": "LOG",
+        "cost": 1,
+        "q": 0.9821893087384026,
+        "success": 34.263132260670176,
+        "failure": 34.263132260670176,
+        "nextSuccess": "ICE",
+        "nextFailure": "ICE",
+        "expected": 34.263132260670176,
+        "baseline": 25.693360377315653,
+        "trace": 0
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "window": "W1",
+      "version": 1,
+      "learned": {
+        "action": "TX",
+        "expected": 105.71799702038624,
+        "trace": 0.9870464930749813
+      },
+      "constant": {
+        "action": "TX",
+        "expected": 80.0587880224191,
+        "trace": 0.8174881731751955
+      },
+      "outage": {
+        "action": "TX",
+        "expected": 94.54655933221204,
+        "trace": 0.9567617244145167
+      },
+      "perfect": {
+        "action": "TX",
+        "expected": 113.32749538436414,
+        "trace": 0.9978167362701167
+      }
+    },
+    {
+      "window": "W2",
+      "version": 3,
+      "learned": {
+        "action": "WAIT",
+        "expected": 105.9642821667096,
+        "trace": 0.9877605970809465
+      },
+      "constant": {
+        "action": "WAIT",
+        "expected": 81.26752300929518,
+        "trace": 0.85291396454706
+      },
+      "outage": {
+        "action": "WAIT",
+        "expected": 94.61211177096068,
+        "trace": 0.9578215228965061
+      },
+      "perfect": {
+        "action": "WAIT",
+        "expected": 113.52907108123662,
+        "trace": 0.9983403526610753
+      }
+    },
+    {
+      "window": "W3",
+      "version": 5,
+      "learned": {
+        "action": "TX",
+        "expected": 98.74780340259129,
+        "trace": 0.9711019683459723
+      },
+      "constant": {
+        "action": "TX",
+        "expected": 75.95439208841879,
+        "trace": 0.7287263552099689
+      },
+      "outage": {
+        "action": "B",
+        "expected": 88.62984122597264,
+        "trace": 0.9432300783578607
+      },
+      "perfect": {
+        "action": "TX",
+        "expected": 104.04361752710322,
+        "trace": 0.9818203482525846
+      }
+    },
+    {
+      "window": "W4",
+      "version": 7,
+      "learned": {
+        "action": "LOG",
+        "expected": 99.92119042642749,
+        "trace": 0.9783843051676255
+      },
+      "constant": {
+        "action": "LOG",
+        "expected": 82.41286811,
+        "trace": 0.7761169506250001
+      },
+      "outage": {
+        "action": "WAIT",
+        "expected": 89.89894920638108,
+        "trace": 0.9525131423811417
+      },
+      "perfect": {
+        "action": "LOG",
+        "expected": 105.26461267748446,
+        "trace": 0.986913346817018
+      }
+    },
+    {
+      "window": "W5",
+      "version": 9,
+      "learned": {
+        "action": "WAIT",
+        "expected": 94.48730502282947,
+        "trace": 0.9783843051676255
+      },
+      "constant": {
+        "action": "WAIT",
+        "expected": 71.480443235,
+        "trace": 0.7761169506250001
+      },
+      "outage": {
+        "action": "WAIT",
+        "expected": 79.21181380949315,
+        "trace": 0.8890437962891713
+      },
+      "perfect": {
+        "action": "M",
+        "expected": 99.83072727388645,
+        "trace": 0.986913346817018
+      }
+    },
+    {
+      "window": "W6",
+      "version": 11,
+      "learned": {
+        "action": "TX",
+        "expected": 99.83072727388645,
+        "trace": 0.986913346817018
+      },
+      "constant": {
+        "action": "TX",
+        "expected": 80.67220475,
+        "trace": 0.8809750000000001
+      },
+      "outage": {
+        "action": "WAIT",
+        "expected": 82.99281084460571,
+        "trace": 0.8967940142011247
+      },
+      "perfect": {
+        "action": "TX",
+        "expected": 99.83072727388645,
+        "trace": 0.986913346817018
+      }
+    },
+    {
+      "window": "W7",
+      "version": 13,
+      "learned": {
+        "action": "WAIT",
+        "expected": 103.33559942253927,
+        "trace": 1
+      },
+      "constant": {
+        "action": "WAIT",
+        "expected": 90.85745,
+        "trace": 1
+      },
+      "outage": {
+        "action": "WAIT",
+        "expected": 103.33559942253927,
+        "trace": 1
+      },
+      "perfect": {
+        "action": "WAIT",
+        "expected": 103.33559942253927,
+        "trace": 1
+      }
+    },
+    {
+      "window": "W8",
+      "version": 14,
+      "learned": {
+        "action": "MAP",
+        "expected": 103.33559942253927,
+        "trace": 1
+      },
+      "constant": {
+        "action": "MAP",
+        "expected": 90.85745,
+        "trace": 1
+      },
+      "outage": {
+        "action": "MAP",
+        "expected": 103.33559942253927,
+        "trace": 1
+      },
+      "perfect": {
+        "action": "MAP",
+        "expected": 103.33559942253927,
+        "trace": 1
+      }
+    },
+    {
+      "window": "W9",
+      "version": 16,
+      "learned": {
+        "action": "ICE",
+        "expected": 104.31664436922924,
+        "trace": 1
+      },
+      "constant": {
+        "action": "ICE",
+        "expected": 98.03,
+        "trace": 1
+      },
+      "outage": {
+        "action": "ICE",
+        "expected": 104.31664436922924,
+        "trace": 1
+      },
+      "perfect": {
+        "action": "ICE",
+        "expected": 104.31664436922924,
+        "trace": 1
+      }
+    },
+    {
+      "window": "W10",
+      "version": 18,
+      "learned": {
+        "action": "WAIT",
+        "expected": 107,
+        "trace": 1
+      },
+      "constant": {
+        "action": "WAIT",
+        "expected": 107,
+        "trace": 1
+      },
+      "outage": {
+        "action": "WAIT",
+        "expected": 107,
+        "trace": 1
+      },
+      "perfect": {
+        "action": "WAIT",
+        "expected": 107,
+        "trace": 1
+      }
+    }
+  ]
+}

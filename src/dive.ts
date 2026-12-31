@@ -12,14 +12,7 @@ import {
   ForbiddenException,
   BadRequestException,
 } from "@nestjs/common";
-import {
-  Position,
-  mission,
-  available,
-  advance,
-  value,
-  reconstruct,
-} from "./ocean";
+import { Position, mission, available, value, reconstruct } from "./ocean";
 export class Login {
   @IsIn(["pilot", "relay", "scientist"]) name!: string;
   @IsString() @Length(8, 120) password!: string;
@@ -38,21 +31,27 @@ export type State = Position & {
   pending: string;
   receipts: Receipt[];
 };
-export function opening(): State {
+export function opening(m = mission): State {
   const copies: Record<string, string[]> = {};
-  for (const n of Object.keys(mission.nodes))
-    copies[n] = mission.packets.filter((p) => p.source === n).map((p) => p.id);
+  for (const n of Object.keys(m.nodes))
+    copies[n] = m.packets.filter((p) => p.source === n).map((p) => p.id);
   return {
     copies,
     step: 0,
-    energy: mission.energy,
+    energy: m.energy,
     phase: "Ready",
     version: 0,
     pending: "",
     receipts: [],
   };
 }
-export function decide(before: State, c: Command, actor: string) {
+export function decide(before: State, c: Command, actor: string, m = mission) {
+  if (
+    (c.action === "send" ? !c.packet : c.packet !== undefined) ||
+    (c.action === "resolve" ? !c.outcome : c.outcome !== undefined)
+  )
+    throw new BadRequestException("Invalid action payload");
+
   const role =
     c.action === "resolve"
       ? "relay"
@@ -63,11 +62,12 @@ export function decide(before: State, c: Command, actor: string) {
   if (c.version !== before.version)
     throw new ConflictException("Version conflict");
   const s = structuredClone(before);
-  const w = mission.windows[s.step];
+  const w = m.windows[s.step];
   if (c.action === "launch" && s.phase === "Ready") s.phase = "Open";
   else if (c.action === "send" && s.phase === "Open" && w) {
-    if (!c.packet || !available(s).includes(c.packet))
+    if (!c.packet || !available(s, m).includes(c.packet))
       throw new BadRequestException("Packet unavailable");
+    s.energy -= w.cost;
     s.pending = c.packet;
     s.phase = "InTransit";
   } else if (
@@ -81,21 +81,41 @@ export function decide(before: State, c: Command, actor: string) {
       packet: s.pending,
       result: c.outcome || "skipped",
     });
-    Object.assign(s, advance(s, s.pending, c.outcome === "received"));
+    if (c.outcome === "received") s.copies[w.receiver].push(s.pending);
+    s.step++;
     s.pending = "";
-    s.phase = s.step === mission.windows.length ? "Review" : "Open";
+    s.phase = s.step === m.windows.length ? "Review" : "Open";
   } else if (c.action === "publish" && s.phase === "Review")
     s.phase = "Published";
   else throw new ConflictException("Action not available");
   s.version++;
   return s;
 }
-export function view(s: State) {
+export function view(s: State, m = mission) {
+  const science = reconstruct(s.copies.Ice, m);
+  const absent = science.missing.map((packet) => {
+    const holders = Object.keys(s.copies).filter((n) =>
+      s.copies[n].includes(packet),
+    );
+    // Earliest affordable paths in contact order, assuming successful hops.
+    const costs = new Map(holders.map((n) => [n, 0]));
+    for (let i = s.step; i < m.windows.length; i++) {
+      const w = m.windows[i];
+      if (i === s.step && s.pending && s.pending !== packet) continue;
+      const cost =
+        (costs.get(w.sender) ?? Infinity) +
+        (i === s.step && s.pending ? 0 : w.cost);
+      if (cost <= s.energy && cost < (costs.get(w.receiver) ?? Infinity))
+        costs.set(w.receiver, cost);
+    }
+    return { packet, holders, reachable: costs.has("Ice") };
+  });
   return {
     ...s,
-    window: mission.windows[s.step] || null,
-    available: available(s),
-    score: value(s.copies.Ice),
-    science: reconstruct(s.copies.Ice),
+    absent,
+    window: m.windows[s.step] || null,
+    available: s.phase === "Open" ? available(s, m) : [],
+    score: value(s.copies.Ice, m),
+    science,
   };
 }

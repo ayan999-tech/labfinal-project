@@ -47,7 +47,7 @@ async function field(actions, id) {
   const rows = await request(path + "/events", tokens.scientist);
   assert.equal(rows.length, s.version);
   console.log(id, s.phase, rows.length);
-  return rows;
+  return request(path + "/export", tokens.scientist);
 }
 module.exports = { request, login, field };
 if (require.main === module)

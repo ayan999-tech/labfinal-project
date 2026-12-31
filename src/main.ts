@@ -1,3 +1,4 @@
+import { catalogue } from "./manifest";
 import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
 import {
@@ -26,6 +27,12 @@ import { collectDefaultMetrics, register, Histogram } from "prom-client";
 import { init, db, Ledger } from "./store";
 import { Command, Login } from "./dive";
 import { mission, model, probability, advise, reconstruct } from "./ocean";
+function parseVersion(at?: string) {
+  if (at === undefined) return undefined;
+  if (typeof at !== "string" || !/^\d+$/.test(at))
+    throw new BadRequestException("Invalid version");
+  return Number(at);
+}
 const secret = process.env.JWT_SECRET || randomBytes(48).toString("hex");
 if (
   process.env.DATABASE_URL &&
@@ -52,6 +59,8 @@ collectDefaultMetrics();
 class Session {
   canActivate(context: ExecutionContext) {
     const req = context.switchToHttp().getRequest();
+    if (!req.headers.authorization?.startsWith("Bearer "))
+      throw new UnauthorizedException();
     try {
       const payload = jwt.verify(
         (req.headers.authorization || "").replace(/^Bearer /, ""),
@@ -59,8 +68,12 @@ class Session {
         { ...auth, algorithms: ["HS256"] },
       );
       req.actor = payload.sub;
-    } catch {
-      throw new UnauthorizedException();
+    } catch (e) {
+      throw new UnauthorizedException(
+        e instanceof jwt.TokenExpiredError
+          ? "Session expired"
+          : "Invalid token",
+      );
     }
     if (req.params.id && !/^[a-z0-9-]{1,40}$/.test(req.params.id))
       throw new BadRequestException("Invalid dive");
@@ -96,6 +109,7 @@ class Public {
 class ConsoleApi {
   constructor(private readonly ledger: Ledger) {}
   @Get("mission") manifest() {
+    catalogue();
     return {
       ...mission,
       model,
@@ -105,24 +119,75 @@ class ConsoleApi {
   @Get("dive/:id/advice") async advice(
     @Param("id") id: string,
     @Query("at") at?: string,
+    @Query("link") link?: string,
+    @Query("q") q?: string,
+    @Query("remove") remove?: string,
+    @Query("constant") constant?: string,
   ) {
-    return advise(
-      await this.ledger.read(id, at === undefined ? undefined : Number(at)),
-    );
+    const state = await this.ledger.read(id, parseVersion(at));
+    const { mission: m, model: fit } = state.frozen;
+    const future = m.windows.slice(state.step + (state.pending ? 1 : 0));
+    const change = remove ?? link;
+    if (
+      change !== undefined &&
+      !future.some((w: { id: string }) => w.id === change)
+    )
+      throw new BadRequestException("Unknown future contact");
+    if (
+      (link === undefined) !== (q === undefined) ||
+      [remove, link, constant].filter((x) => x !== undefined).length > 1 ||
+      (constant !== undefined && constant !== "1") ||
+      (q !== undefined &&
+        (typeof q !== "string" ||
+          !q.trim() ||
+          !(Number(q) >= 0 && Number(q) <= 1)))
+    )
+      throw new BadRequestException("Invalid preview");
+    const overrides = constant
+      ? Object.fromEntries(
+          future.map((w: { id: string }) => [w.id, fit.constant]),
+        )
+      : link
+        ? { [link]: Number(q) }
+        : {};
+    return {
+      ...advise(
+        state,
+        remove
+          ? {
+              ...m,
+              windows: m.windows.filter((w: { id: string }) => w.id !== remove),
+            }
+          : m,
+        fit,
+        overrides,
+      ),
+      preview: !!(change || constant),
+      overrides,
+      remove,
+    };
   }
   @Get("dive/:id/analysis") async analysis(
     @Param("id") id: string,
     @Query("at") at?: string,
     @Query("omit") omit?: string,
   ) {
-    const state = await this.ledger.read(
-      id,
-      at === undefined ? undefined : Number(at),
+    const state = await this.ledger.read(id, parseVersion(at));
+    return reconstruct(
+      state.copies.Ice.filter((p: string) => p !== omit),
+      state.frozen.mission,
     );
-    return reconstruct(state.copies.Ice.filter((p: string) => p !== omit));
   }
   @Get("dive/:id") state(@Param("id") id: string, @Query("at") at?: string) {
-    return this.ledger.read(id, at === undefined ? undefined : Number(at));
+    return this.ledger.read(id, parseVersion(at));
+  }
+  @Get("dive/:id/export")
+  async evidence(@Param("id") id: string, @Query("at") at?: string) {
+    const state = await this.ledger.read(id, parseVersion(at));
+    const events = (await this.ledger.events(id)).filter(
+      (e) => e.version <= state.version,
+    );
+    return { id, frozen: state.frozen, state, events };
   }
   @Get("dive/:id/events") events(@Param("id") id: string) {
     return this.ledger.events(id);
@@ -132,7 +197,12 @@ class ConsoleApi {
     @Body() c: Command,
     @Req() req: Request & { actor: string },
   ) {
-    return this.ledger.apply(id, c, req.actor);
+    return this.ledger.apply(
+      id,
+      c,
+      req.actor,
+      String(req.res?.getHeader("X-Request-Id")),
+    );
   }
 }
 @Module({ controllers: [Public, ConsoleApi], providers: [Session, Ledger] })

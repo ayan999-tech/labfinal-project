@@ -1,0 +1,17 @@
+BEGIN
+CREATE TABLE
+INSERT 0 100000
+ANALYZE
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using sample_dive_version_key on sample  (cost=0.42..8.44 rows=1 width=3) (actual time=0.151..0.151 rows=1.00 loops=1)
+   Index Cond: (((dive)::text = 'sample-2500'::text) AND (version = 7))
+   Index Searches: 1
+   Buffers: local hit=1 read=3 written=2
+ Planning:
+   Buffers: shared hit=26, local read=3
+ Planning Time: 7.009 ms
+ Execution Time: 0.414 ms
+(8 rows)
+
+ROLLBACK

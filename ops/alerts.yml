@@ -1,0 +1,10 @@
+groups:
+  - name: nereid
+    interval: 5s
+    rules:
+      - alert: LostReplica
+        expr: sum(up{job="nereid"}) < 2
+        for: 10s
+      - alert: SlowRequests
+        expr: histogram_quantile(0.95, sum by (le) (rate(nereid_http_seconds_bucket{job="nereid"}[2m]))) > 0.5
+        for: 1m

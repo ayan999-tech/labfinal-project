@@ -1,5 +1,7 @@
 # NEREID | CS-301L
 
+**For the assessed PostgreSQL backend see [BACKEND.md](BACKEND.md).** The SQL.js instructions below describe the inherited standalone profile.
+
 Use the final examination paper as the operating agreement. The ocean, vehicles, signals and link history are fictional. Import this directory into a private repository and retain the baseline revision.
 
 ## Launch on one computer

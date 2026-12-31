@@ -1,0 +1,15 @@
+{
+    "alerts":  [
+                   {
+                       "labels":  {
+                                      "alertname":  "LostReplica"
+                                  },
+                       "annotations":  {
+
+                                       },
+                       "state":  "firing",
+                       "activeAt":  "2026-12-31T10:13:57.410898498Z",
+                       "value":  "1e+00"
+                   }
+               ]
+}

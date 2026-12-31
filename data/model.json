@@ -1,11 +1,20 @@
 {
-  "version": "logit-1",
+  "version": "logit-2",
   "w": [
-    4.990163566717716,
-    -4.020388838300421,
-    -1.676790426514549,
-    -2.6716392349451485
+    5.446304553779209,
+    -4.086299015328677,
+    -1.7276385755204098,
+    -2.7108778544219274
   ],
-  "brier": 0.1636958293096035,
-  "trainingRows": 1440
+  "constant": 0.655,
+  "developmentBrier": 0.18950505254225378,
+  "trainingRows": 1200,
+  "features": [
+    "bias",
+    "noise/100",
+    "turbulence/100",
+    "range/25"
+  ],
+  "command": "npm run train",
+  "archive": "ba12c7390eb96df3f3ce793f00ef1869317f20b7764e77586bf99c542fde7cd4"
 }
