@@ -1,540 +1,354 @@
-import React, {
-  useState,
-  useEffect,
-  useMemo,
-  createContext,
-  useContext,
-} from "react";
+﻿import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { HashRouter, Routes, Route, NavLink } from "react-router-dom";
-import { Provider, useSelector, useDispatch } from "react-redux";
-import { configureStore, createSlice } from "@reduxjs/toolkit";
+import {
+  HashRouter,
+  Routes,
+  Route,
+  Link,
+  useNavigate,
+  useParams,
+  Navigate,
+} from "react-router-dom";
+import { Provider } from "react-redux";
+import {
+  Waves,
+  Compass,
+  Radio,
+  Microscope,
+  ArrowRight,
+  LogOut,
+  Network,
+  AudioLines,
+  BookOpen,
+  Eye,
+  EyeOff,
+  Zap,
+  Package,
+  Layers,
+} from "lucide-react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./style.css";
-const api = async (path, body) => {
-  const r = await fetch("/" + path, {
-    method: body ? "POST" : "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: "Bearer " + sessionStorage.token,
-    },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const data = await r.json();
-  if (!r.ok) throw Error(data.message || r.statusText);
-  return data;
+import { Dive, api, useRead, store, reset } from "./session";
+import Scene from "./Scene";
+import Flight from "./Flight";
+import { Signal, Journal } from "./Evidence";
+const brand = (
+  <strong className="brand">
+    <Waves size={32} /> Nereid
+  </strong>
+);
+const roles = {
+  pilot: [Compass, "Plan routes and transmit packets."],
+  relay: [Radio, "Confirm delivery or report a loss."],
+  scientist: [Microscope, "Analyze recordings and publish findings."],
 };
-const selection = createSlice({
-  name: "selection",
-  initialState: [],
-  reducers: {
-    toggle: (list, { payload: s }) =>
-      list.includes(s) ? list.filter((i) => i !== s) : [...list, s],
-    set: (_, a) => a.payload,
-  },
-});
-const store = configureStore({ reducer: selection.reducer });
-const Dive = createContext(null);
-const pct = (n) => (100 * n).toFixed(1) + "%";
-function useDive(id) {
-  const [dive, set] = useState(null),
-    [error, fail] = useState("");
-  const refresh = () =>
-    api("api/dive/" + id)
-      .then((s) => {
-        set(s);
-        fail("");
-      })
-      .catch((e) => fail(e.message));
-  useEffect(() => {
-    set(null);
-    refresh();
-    const t = setInterval(refresh, 5000);
-    return () => clearInterval(t);
-  }, [id]);
-  return { dive, error, refresh, set };
-}
-function Login({ enter }) {
+function Login({ enter, expired }) {
   const [name, user] = useState("pilot"),
     [password, pass] = useState(""),
-    [error, msg] = useState("");
+    [visible, toggle] = useState(false),
+    [error, msg] = useState(expired ? "Session expired. Sign in again." : ""),
+    [busy, lock] = useState(false);
   async function login(e) {
     e.preventDefault();
+    lock(true);
+    msg("");
     try {
       const info = await api("login", { name, password });
       sessionStorage.token = info.token;
       sessionStorage.role = info.role;
       enter(info.role);
     } catch (x) {
-      msg(x.message);
+      msg(x.status === 401 ? "Check your role and password." : x.message);
+    } finally {
+      lock(false);
     }
   }
   return (
-    <main className="container auth">
-      <small>PELAGIC RESEARCH / 03</small>
-      <h1>Nereid</h1>
-      <p>Bring the last recording home.</p>
-      <form onSubmit={login}>
-        <label>
-          Console
-          <select value={name} onChange={(e) => user(e.target.value)}>
-            {["pilot", "relay", "scientist"].map((n) => (
-              <option key={n}>{n}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Password
-          <input
-            required
-            type="password"
-            value={password}
-            onChange={(e) => pass(e.target.value)}
-          />
-        </label>
-        <button>Sign in</button>
-        <p role="alert">{error}</p>
-      </form>
-    </main>
-  );
-}
-function Network({ state: s }) {
-  const coords = {
-    Kite: [70, 168],
-    Bell: [270, 100],
-    Moth: [465, 185],
-    Ice: [270, 31],
-  };
-  const w = s.window;
-  return (
-    <svg viewBox="0 0 540 255" role="img" aria-label="Acoustic relay links">
-      <path
-        fill="#1b4752"
-        d="M0 0 H540 V28 L462 24 400 44 290 34 212 46 132 29 55 55 0 38Z"
-      />
-      <path
-        fill="#10354b"
-        d="M0 255 V224 L92 211 200 238 365 230 480 219 540 228 V255Z"
-      />
-      {Object.keys(coords).map((a, i) =>
-        Object.keys(coords)
-          .slice(i + 1)
-          .map((b) => (
-            <line
-              key={a + b}
-              x1={coords[a][0]}
-              y1={coords[a][1]}
-              x2={coords[b][0]}
-              y2={coords[b][1]}
-              stroke="#325567"
-              strokeDasharray="4 5"
-            />
-          )),
-      )}
-      {w && (
-        <line
-          x1={coords[w.sender][0]}
-          y1={coords[w.sender][1]}
-          x2={coords[w.receiver][0]}
-          y2={coords[w.receiver][1]}
-          stroke="#ffc679"
-          strokeWidth="4"
-        />
-      )}
-      {Object.entries(coords).map(([id, [x, y]]) => (
-        <g key={id} transform={"translate(" + x + " " + y + ")"}>
-          <circle
-            r="9"
-            fill={w?.sender === id ? "#ffc679" : "#72efdd"}
-            stroke="#071926"
-            strokeWidth="4"
-          />
-          <text y="-13">{id}</text>
-          <text y="23">{s.copies[id].join(" · ") || "—"}</text>
-        </g>
-      ))}
-    </svg>
-  );
-}
-function Flight() {
-  const { s, m, run, send, role, path } = useContext(Dive);
-  const [advice, show] = useState(null);
-  const w = s.window;
-  useEffect(() => {
-    show(null);
-    if (s.phase === "Open") run(async () => show(await api(path + "/advice")));
-  }, [s.version]);
-  return (
-    <div className="row g-4">
-      <section className="col-lg-7">
-        <small>CONTACT NETWORK / SCHEMATIC</small>
-        <h2>{m.name}</h2>
-        <Network state={s} />
-        <h3>Contact windows</h3>
-        <div className="scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Link</th>
-                <th>Energy</th>
-                <th>Chance</th>
-                <th>Log</th>
-              </tr>
-            </thead>
-            <tbody>
-              {m.windows.map((link, i) => (
-                <tr key={link.id} className={i === s.step ? "now" : ""}>
-                  <td>{link.id}</td>
-                  <td>
-                    {link.sender} → {link.receiver}
-                  </td>
-                  <td>{link.cost}</td>
-                  <td>{pct(link.p)}</td>
-                  <td>
-                    {s.receipts[i]?.packet} {s.receipts[i]?.result}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <aside className="col-lg-5">
-        <div className="panel">
-          <small>{s.phase.toUpperCase()}</small>
-          <h2>{w ? w.sender + " → " + w.receiver : "Contact ended"}</h2>
-          {role === "pilot" && s.phase === "Ready" && (
-            <button onClick={() => send({ action: "launch" })}>
-              Launch dive
-            </button>
-          )}
-          {s.phase === "Open" && role === "pilot" && (
-            <div>
-              {s.available.map((packet) => (
+    <main className="landing">
+      <div className="gate">
+        <section className="hero">
+          <Scene />
+          <div>
+            {brand}
+            <h1>
+              Under the ice.
+              <br />
+              <em>On the signal.</em>
+            </h1>
+            <p>
+              Guide the explorers, recover their recordings and trace the source
+              of a mysterious echo.
+            </p>
+          </div>
+          <small>01 &nbsp; / &nbsp; UNDER-ICE RESEARCH PROGRAM</small>
+        </section>
+        <form className="login" onSubmit={login}>
+          <small>
+            <Radio /> MISSION CONTROL
+          </small>
+          <h2>Sign in</h2>
+          <p>Choose your role to open the console.</p>
+          <fieldset disabled={busy}>
+            <legend>Operator role</legend>
+            <div className="roles">
+              {Object.entries(roles).map(([n, [Icon]]) => (
                 <button
-                  key={packet}
-                  onClick={() => send({ action: "send", packet })}
+                  type="button"
+                  key={n}
+                  aria-pressed={name === n}
+                  onClick={() => {
+                    user(n);
+                    msg("");
+                  }}
                 >
-                  Send {packet}
+                  <Icon />
+                  {n}
                 </button>
               ))}
-              <button onClick={() => send({ action: "wait" })}>Wait</button>
             </div>
-          )}
-          {s.pending && <p>Awaiting receipt for {s.pending}</p>}
-          {role === "relay" &&
-            s.pending &&
-            ["received", "lost"].map((outcome) => (
+            <p className="hint">{roles[name][1]}</p>
+            <label htmlFor="password">Password</label>
+            <div className="pass">
+              <input
+                id="password"
+                required
+                autoComplete="current-password"
+                type={visible ? "text" : "password"}
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => pass(e.target.value)}
+              />
               <button
-                key={outcome}
-                onClick={() => send({ action: "resolve", outcome })}
+                type="button"
+                aria-label={visible ? "Hide password" : "Show password"}
+                onClick={() => toggle(!visible)}
               >
-                Report {outcome}
+                {visible ? <EyeOff /> : <Eye />}
               </button>
-            ))}
-          {role === "scientist" && s.phase === "Review" && (
-            <button onClick={() => send({ action: "publish" })}>
-              Publish finding
+            </div>
+            {error && <p role="alert">{error}</p>}
+            <button className="submit">
+              {busy ? "Signing in…" : "Open console"}
+              <ArrowRight />
             </button>
-          )}
-          {advice && (
-            <>
-              <h3>Next decision</h3>
-              {advice.choices.map((a) => (
-                <details key={a.packet}>
-                  <summary>
-                    {a.packet} · {a.expected.toFixed(2)} expected points
-                  </summary>
-                  <p>
-                    Received {a.success.toFixed(2)} / Lost{" "}
-                    {a.failure.toFixed(2)}
-                  </p>
-                </details>
-              ))}
-              <small>{advice.explored} states</small>
-            </>
-          )}
-        </div>
-        <h3>Payload manifest</h3>
-        {m.packets.map((p) => (
-          <p key={p.id}>
-            <b>{p.id}</b> / {p.source} · {p.value} pts{" "}
-            {s.copies.Ice.includes(p.id) ? "· Delivered" : ""}
-          </p>
-        ))}
-        {m.sets.map((p) => (
-          <p key={p.id}>
-            {p.id} · {p.requires.join(" + ")} / {p.bonus} pts
-          </p>
-        ))}
-      </aside>
-    </div>
-  );
-}
-function Scope({ analysis: a }) {
-  const [raw, toggle] = useState(false);
-  const spans = useMemo(
-    () => a.readings.flatMap((r) => (raw ? r.raw : r.times)),
-    [a, raw],
-  );
-  const lo = Math.min(...spans),
-    hi = Math.max(...spans);
-  return (
-    <div>
-      <label>
-        <input
-          type="checkbox"
-          checked={raw}
-          onChange={(e) => toggle(e.target.checked)}
-        />{" "}
-        Local clocks
-      </label>
-      {a.readings.length === 0 ? (
-        <p>No acoustic recordings at Ice.</p>
-      ) : (
-        <svg
-          viewBox="0 0 640 235"
-          role="img"
-          aria-label="Pulse timings in milliseconds"
-        >
-          {a.readings.map((r, i) => (
-            <g key={r.id} transform={"translate(0 " + (45 + i * 65) + ")"}>
-              <text x="36">{r.node}</text>
-              <path d="M80 0H612" stroke="#456174" />
-              {(raw ? r.raw : r.times).map((t, j) => (
-                <g
-                  key={j}
-                  transform={
-                    "translate(" +
-                    (90 + (500 * (t - lo)) / (hi - lo || 1)) +
-                    " 0)"
-                  }
-                >
-                  <path d="M-4 0L0 -27L4 0" stroke="#6ee5cb" fill="none" />
-                  <title>{t} ms</title>
-                </g>
-              ))}
-            </g>
-          ))}
-          <text x="94" y="220">
-            {Math.round(lo)} ms
-          </text>
-          <text x="580" y="220">
-            {Math.round(hi)} ms
-          </text>
-        </svg>
-      )}
-      {a.readings.map((r) => (
-        <p key={r.id}>
-          {r.id} / {(raw ? r.raw : r.times).join(" · ")} ms
-        </p>
-      ))}
-    </div>
-  );
-}
-function Report() {
-  const { s, run, path, m } = useContext(Dive);
-  const [a, show] = useState(s.science);
-  const omit = useSelector((v) => v[0] || ""),
-    dispatch = useDispatch();
-  useEffect(() => {
-    run(async () =>
-      show(await api(path + "/analysis?at=" + s.version + "&omit=" + omit)),
-    );
-  }, [s.version, omit]);
-  return (
-    <>
-      <h2>Signal room</h2>
-      <label>
-        Evidence{" "}
-        <select
-          value={omit}
-          onChange={(e) => dispatch(selection.actions.set([e.target.value]))}
-        >
-          <option value="">All delivered recordings</option>
-          {s.copies.Ice.map((p) => (
-            <option key={p} value={p}>
-              Omit {p}
-            </option>
-          ))}
-        </select>
-      </label>
-      <div className="row g-4">
-        <section className="col-lg-7">
-          <Scope analysis={a} />
-          <h3>Clock anchors</h3>
-          {Object.entries(m.clocks).map(([n, p]) => (
-            <p key={n}>
-              {n} / {p.join(" → ")}
-            </p>
-          ))}
-        </section>
-        <section className="col-lg-5">
-          <div className="panel">
-            <small>
-              {omit ? "PREVIEW" : "EVIDENCE"} / {a.fits.length} FITS
-            </small>
-            <h2>{a.verdict}</h2>
-            {a.fits.map((f, i) => (
-              <details key={i}>
-                <summary>
-                  ({f.x}, {f.y}) m · {f.delay} ms · RMS {f.rms.toFixed(2)}
-                </summary>
-                {f.records.map((r) => (
-                  <p key={r.id}>
-                    {r.id} residuals /{" "}
-                    {r.matches.map((o) => o.residual.toFixed(2)).join(", ")}
-                  </p>
-                ))}
-              </details>
-            ))}
-          </div>
-          <button onClick={() => window.print()}>Print report</button>
-        </section>
+          </fieldset>
+        </form>
       </div>
-    </>
-  );
-}
-function Replay() {
-  const { path, s, run, id } = useContext(Dive);
-  const [events, set] = useState([]),
-    [past, select] = useState(null);
-  useEffect(() => {
-    run(async () => set(await api(path + "/events")));
-  }, [s.version]);
-  const v = past || s;
-  return (
-    <>
-      <h2>Black box · v{v.version}</h2>
-      <button onClick={() => select(null)}>Live</button>
-      <a
-        download={id + ".json"}
-        href={
-          "data:application/json;charset=utf-8," +
-          encodeURIComponent(JSON.stringify(events, null, 2))
-        }
-      >
-        Export journal
-      </a>
-      <div className="row">
-        <div className="col-md-7">
-          <Network state={v} />
-          <p>
-            Energy {v.energy} · score {v.score.total} · {v.science.verdict}
-          </p>
-          <Scope analysis={v.science} />
-        </div>
-        <div className="col-md-5">
-          {events.map((e) => (
-            <div key={e.seq}>
-              <button
-                onClick={() =>
-                  run(async () => select(await api(path + "?at=" + e.version)))
-                }
-              >
-                v{e.version}
-              </button>
-              {e.actor} / {e.command.action} {e.command.packet}{" "}
-              {e.command.outcome}
-            </div>
-          ))}
-        </div>
-      </div>
-    </>
+      <div className="splash">{brand}</div>
+    </main>
   );
 }
 function Mission({ role, logout }) {
-  const [id, open] = useState(localStorage.dive || "abyss"),
-    [m, setMission] = useState(null),
-    [msg, note] = useState("");
-  const { dive: s, set, error, refresh } = useDive(id);
-  const path = "api/dive/" + id;
-  const run = async (f) => {
+  const { id, page, at } = useParams(),
+    go = useNavigate(),
+    [draft, edit] = useState(id);
+  const path = "api/dive/" + id,
+    live = at === undefined;
+  const {
+    data: s,
+    error,
+    refresh,
+  } = useRead(path + (live ? "" : "?at=" + at), live);
+  const [busy, lock] = useState(false),
+    [notice, note] = useState(""),
+    [problem, warn] = useState("");
+  const key = "pending-" + role + "-" + id;
+  const [pending, save] = useState(() =>
+    JSON.parse(sessionStorage.getItem(key) || "null"),
+  );
+  const route = (tab, v = at) =>
+    "/" + id + "/" + tab + (v === undefined ? "" : "/" + v);
+  async function send(cmd) {
+    const body = cmd.key
+      ? cmd
+      : { ...cmd, key: crypto.randomUUID(), version: s.version };
+    lock(true);
+    note("");
+    warn("");
+    sessionStorage.setItem(key, JSON.stringify(body));
     try {
-      note("");
-      await f();
-    } catch (x) {
-      note(x.message);
+      const result = await api(path, body);
+      note("Accepted · " + body.action + " · v" + result.version);
+    } catch (e) {
+      if (!e.status || e.status >= 500) {
+        save(body);
+        warn(
+          "Response interrupted. Retry the saved command to confirm its status.",
+        );
+        lock(false);
+        return;
+      }
+      warn(e.message);
     }
-  };
-  useEffect(() => {
-    run(async () => setMission(await api("api/mission")));
-  }, []);
-  const send = (cmd) =>
-    run(async () =>
-      set(
-        await api(path, {
-          ...cmd,
-          key: crypto.randomUUID(),
-          version: s.version,
-        }),
-      ),
-    );
+    sessionStorage.removeItem(key);
+    save(null);
+    await refresh();
+    lock(false);
+  }
+  const invalid = !/^[a-z0-9-]{1,40}$/.test(draft);
   return (
-    <main className="container py-4">
+    <>
       <header>
-        <b>NEREID / {role}</b>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            localStorage.dive = e.target.namefield.value;
-            open(localStorage.dive);
-            store.dispatch(selection.actions.set([]));
-          }}
-        >
-          <input
-            required
-            aria-label="Dive name"
-            name="namefield"
-            defaultValue={id}
-            pattern="[a-z0-9\\-]{1,40}"
-          />
-          <button>Open</button>
-        </form>
-        <button onClick={logout}>Sign out</button>
+        <div className="wrap bar">
+          {brand}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!invalid) {
+                sessionStorage.dive = draft;
+                go("/" + draft + "/contacts");
+                if (draft === id) refresh();
+              }
+            }}
+          >
+            <input
+              aria-label="Dive name"
+              value={draft}
+              onChange={(e) => edit(e.target.value)}
+              placeholder="Dive name"
+            />
+            <button disabled={busy || invalid}>Open</button>
+          </form>
+          <span className="role">{role}</span>
+          <button onClick={logout} aria-label="Sign out" title="Sign out">
+            <LogOut />
+          </button>
+        </div>
       </header>
-      <nav>
-        <NavLink to="/">Contacts</NavLink>
-        <NavLink to="/signal">Signal room</NavLink>
-        <NavLink to="/journal">Black box</NavLink>
-      </nav>
-      {(error || msg) && (
-        <p role="alert">
-          {error || msg} <button onClick={refresh}>Refresh</button>
-        </p>
-      )}
-      {s && m ? (
-        <Dive.Provider value={{ s, m, id, path, run, send, role }}>
-          <p>
-            {id} / {s.phase} / v{s.version} · {s.energy} energy ·{" "}
-            {s.score.total} pts
+      <main className="wrap">
+        {invalid && (
+          <p role="alert">Use 1–40 lowercase letters, numbers or hyphens.</p>
+        )}
+        <nav>
+          {[
+            [Network, "contacts", "Contacts"],
+            [AudioLines, "signal", "Signal room"],
+            [BookOpen, "journal", "Black box"],
+          ].map(([Icon, tab, label]) => (
+            <Link
+              key={tab}
+              to={route(tab)}
+              aria-current={page === tab ? "page" : undefined}
+            >
+              <Icon />
+              {label}
+            </Link>
+          ))}
+        </nav>
+        {!live && (
+          <div className="banner">
+            Historical preview · v{at} · Read only{" "}
+            <Link to={"/" + id + "/" + page}>Return to live</Link>
+          </div>
+        )}
+        {(problem || error) && (
+          <p role="alert">
+            {error || problem} <button onClick={refresh}>Refresh</button>
           </p>
-          <Routes key={id}>
-            <Route path="/" element={<Flight />} />
-            <Route path="/signal" element={<Report />} />
-            <Route path="/journal" element={<Replay />} />
-          </Routes>
-        </Dive.Provider>
-      ) : (
-        <p>Connecting…</p>
-      )}
-    </main>
+        )}
+        {live && pending && (
+          <button disabled={busy} onClick={() => send(pending)}>
+            Retry {pending.action} from v{pending.version}
+          </button>
+        )}
+        {notice && <div role="status">{notice}</div>}
+        {!s ? (
+          !error && <p>Connecting…</p>
+        ) : (
+          <Dive.Provider
+            value={{
+              s,
+              m: s.frozen.mission,
+              model: s.frozen.model,
+              id,
+              role,
+              path,
+              route,
+              live,
+              send,
+              busy: busy || !!pending || !!error,
+            }}
+          >
+            <div className="summary">
+              <div>
+                <small>
+                  {id} &nbsp; / &nbsp; v{s.version} ·{" "}
+                  {live ? "Live" : "History"}
+                </small>
+                <h1>{s.frozen.mission.name}</h1>
+              </div>
+              <div className="stats">
+                {[
+                  [Layers, s.phase, "Phase"],
+                  [Zap, s.energy, "Energy"],
+                  [Package, s.score.total, "Points"],
+                ].map(([Icon, n, label]) => (
+                  <div key={label}>
+                    <Icon />
+                    <div>
+                      <small>{label}</small>
+                      <b>{n}</b>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            {page === "signal" ? (
+              <Signal key={s.version} />
+            ) : page === "journal" ? (
+              <Journal />
+            ) : (
+              <Flight key={s.version} />
+            )}
+          </Dive.Provider>
+        )}
+      </main>
+    </>
   );
 }
+function Console(props) {
+  const { id, at, page } = useParams();
+  if (
+    !/^[a-z0-9-]{1,40}$/.test(id) ||
+    !["contacts", "signal", "journal"].includes(page) ||
+    (at && !/^\d+$/.test(at))
+  )
+    return <Navigate to="/" replace />;
+  return <Mission {...props} key={id + "-" + at} />;
+}
 function App() {
-  const [role, enter] = useState(sessionStorage.role);
+  const [role, enter] = useState(sessionStorage.role),
+    [expired, mark] = useState(false);
+  function logout(exp = false) {
+    delete sessionStorage.token;
+    delete sessionStorage.role;
+    store.dispatch(reset());
+    mark(exp);
+    enter("");
+  }
+  useEffect(() => {
+    const end = () => logout(true);
+    window.addEventListener("expired", end);
+    return () => window.removeEventListener("expired", end);
+  }, []);
   return role ? (
-    <Mission
-      role={role}
-      logout={() => {
-        sessionStorage.clear();
-        store.dispatch(selection.actions.set([]));
-        enter("");
-      }}
-    />
+    <Routes>
+      <Route
+        path="/:id/:page/:at?"
+        element={<Console role={role} logout={() => logout()} />}
+      />
+      <Route
+        path="*"
+        element={
+          <Navigate
+            replace
+            to={"/" + (sessionStorage.dive || "abyss") + "/contacts"}
+          />
+        }
+      />
+    </Routes>
   ) : (
-    <Login enter={enter} />
+    <Login enter={enter} expired={expired} />
   );
 }
 createRoot(document.getElementById("root")).render(
