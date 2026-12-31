@@ -117,6 +117,19 @@ async function main() {
     assert.equal(data.events.length, mirror ? 11 : 20);
     assert.equal(data.state.score.total, mirror ? 72 : 107);
     assert.equal(data.state.science.verdict, mirror ? "Ambiguous" : "Delayed");
+    await science.reload();
+    await science
+      .getByText(mirror ? "Ambiguous" : "Delayed", { exact: true })
+      .waitFor();
+    const persisted = await science.evaluate(async (id) => {
+      const r = await fetch("/api/dive/" + id + "/export", {
+        headers: { Authorization: "Bearer " + sessionStorage.token },
+      });
+      if (!r.ok) throw Error("Failed to reopen dive");
+      return r.json();
+    }, id);
+    assert.deepEqual(persisted, data);
+    fs.writeFileSync("exports/" + id + ".json", JSON.stringify(data, null, 2));
     assert.deepEqual(errors, []);
     console.log("PASS publication, omission preview and export", id);
   } finally {

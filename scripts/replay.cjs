@@ -22,4 +22,16 @@ for (const e of events.slice(0, at)) {
       "Evidence divergence at " + e.version,
     );
 }
-console.log(JSON.stringify(view(state, m), null, 2));
+const result = view(state, m);
+if (at === events.length && input.state) {
+  const { frozen, ...published } = input.state;
+  const assert = require("node:assert/strict");
+  assert.deepEqual(
+    published,
+    result,
+    "Published state diverges at version " + at,
+  );
+  if (frozen)
+    assert.deepEqual(frozen, input.frozen, "Frozen catalogue mismatch");
+}
+console.log(JSON.stringify(result, null, 2));

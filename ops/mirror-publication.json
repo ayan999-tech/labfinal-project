@@ -1,0 +1,2988 @@
+{
+  "id": "mirror-demo",
+  "frozen": {
+    "mission": {
+      "name": "Mirror Basin",
+      "energy": 8,
+      "speed": 1500,
+      "clocks": {
+        "Kite": [
+          1800,
+          21840
+        ],
+        "Bell": [
+          -3300,
+          16640
+        ],
+        "Moth": [
+          650,
+          20730
+        ]
+      },
+      "nodes": {
+        "Kite": [
+          0,
+          0
+        ],
+        "Bell": [
+          1200,
+          0
+        ],
+        "Moth": [
+          0,
+          1200
+        ],
+        "Ice": [
+          1200,
+          1200
+        ]
+      },
+      "grid": [
+        300,
+        600,
+        900,
+        1200,
+        1500
+      ],
+      "delays": [
+        0,
+        160,
+        320,
+        480
+      ],
+      "tolerance": 12,
+      "packets": [
+        {
+          "id": "TX",
+          "source": "Kite",
+          "value": 10,
+          "peaks": [
+            11820,
+            12221,
+            12922
+          ]
+        },
+        {
+          "id": "B",
+          "source": "Bell",
+          "value": 12,
+          "peaks": [
+            8147,
+            8277,
+            8545,
+            8675,
+            9243,
+            9373
+          ]
+        },
+        {
+          "id": "M",
+          "source": "Moth",
+          "value": 12,
+          "peaks": [
+            11609,
+            12011,
+            12308,
+            12709,
+            12713,
+            13412
+          ]
+        },
+        {
+          "id": "MAP",
+          "source": "Moth",
+          "value": 9
+        },
+        {
+          "id": "ICE",
+          "source": "Bell",
+          "value": 8
+        },
+        {
+          "id": "LOG",
+          "source": "Kite",
+          "value": 7
+        }
+      ],
+      "windows": [
+        {
+          "id": "R1",
+          "sender": "Kite",
+          "receiver": "Bell",
+          "cost": 1,
+          "noise": 15,
+          "range": 6,
+          "turbulence": 10
+        },
+        {
+          "id": "R2",
+          "sender": "Bell",
+          "receiver": "Ice",
+          "cost": 2,
+          "noise": 17,
+          "range": 10,
+          "turbulence": 44
+        },
+        {
+          "id": "R3",
+          "sender": "Moth",
+          "receiver": "Ice",
+          "cost": 3,
+          "noise": 61,
+          "range": 20,
+          "turbulence": 23
+        },
+        {
+          "id": "R4",
+          "sender": "Bell",
+          "receiver": "Ice",
+          "cost": 2,
+          "noise": 32,
+          "range": 14,
+          "turbulence": 40
+        },
+        {
+          "id": "R5",
+          "sender": "Bell",
+          "receiver": "Ice",
+          "cost": 2,
+          "noise": 28,
+          "range": 14,
+          "turbulence": 36
+        }
+      ],
+      "sets": [
+        {
+          "id": "Trace",
+          "requires": [
+            "TX",
+            "B",
+            "M"
+          ],
+          "bonus": 38
+        },
+        {
+          "id": "Terrain",
+          "requires": [
+            "MAP",
+            "ICE"
+          ],
+          "bonus": 18
+        },
+        {
+          "id": "Provenance",
+          "requires": [
+            "TX",
+            "LOG"
+          ],
+          "bonus": 11
+        }
+      ]
+    },
+    "model": {
+      "version": "logit-2",
+      "w": [
+        5.446304553779209,
+        -4.086299015328677,
+        -1.7276385755204098,
+        -2.7108778544219274
+      ],
+      "constant": 0.655,
+      "developmentBrier": 0.18950505254225378,
+      "trainingRows": 1200,
+      "features": [
+        "bias",
+        "noise/100",
+        "turbulence/100",
+        "range/25"
+      ],
+      "command": "npm run train",
+      "archive": "ba12c7390eb96df3f3ce793f00ef1869317f20b7764e77586bf99c542fde7cd4"
+    }
+  },
+  "state": {
+    "copies": {
+      "Kite": [
+        "TX",
+        "LOG"
+      ],
+      "Bell": [
+        "B",
+        "ICE",
+        "TX"
+      ],
+      "Moth": [
+        "M",
+        "MAP"
+      ],
+      "Ice": [
+        "B",
+        "M",
+        "TX"
+      ]
+    },
+    "step": 5,
+    "energy": 0,
+    "phase": "Published",
+    "version": 11,
+    "pending": "",
+    "receipts": [
+      {
+        "window": "R1",
+        "packet": "TX",
+        "result": "received"
+      },
+      {
+        "window": "R2",
+        "packet": "B",
+        "result": "received"
+      },
+      {
+        "window": "R3",
+        "packet": "M",
+        "result": "received"
+      },
+      {
+        "window": "R4",
+        "packet": "TX",
+        "result": "received"
+      },
+      {
+        "window": "R5",
+        "packet": "",
+        "result": "skipped"
+      }
+    ],
+    "absent": [],
+    "window": null,
+    "available": [],
+    "score": {
+      "base": 34,
+      "bonuses": [
+        {
+          "id": "Trace",
+          "missing": [],
+          "points": 38
+        },
+        {
+          "id": "Terrain",
+          "missing": [
+            "MAP",
+            "ICE"
+          ],
+          "points": 0
+        },
+        {
+          "id": "Provenance",
+          "missing": [
+            "LOG"
+          ],
+          "points": 0
+        }
+      ],
+      "total": 72
+    },
+    "science": {
+      "readings": [
+        {
+          "id": "TX",
+          "node": "Kite",
+          "raw": [
+            11820,
+            12221,
+            12922
+          ],
+          "times": [
+            10000,
+            10400.199600798403,
+            11099.800399201597
+          ]
+        },
+        {
+          "id": "B",
+          "node": "Bell",
+          "raw": [
+            8147,
+            8277,
+            8545,
+            8675,
+            9243,
+            9373
+          ],
+          "times": [
+            11481.444332998997,
+            11611.83550651956,
+            11880.641925777332,
+            12011.033099297894,
+            12580.74222668004,
+            12711.133400200602
+          ]
+        },
+        {
+          "id": "M",
+          "node": "Moth",
+          "raw": [
+            11609,
+            12011,
+            12308,
+            12709,
+            12713,
+            13412
+          ],
+          "times": [
+            10915.338645418327,
+            11315.737051792828,
+            11611.553784860558,
+            12010.956175298805,
+            12014.940239043824,
+            12711.155378486055
+          ]
+        }
+      ],
+      "fits": [
+        {
+          "x": 300,
+          "y": 900,
+          "delay": 0,
+          "rms": 0.31383634507329705,
+          "records": [
+            {
+              "id": "B",
+              "matches": [
+                {
+                  "index": 1,
+                  "target": 11480.983669457533,
+                  "observed": 11481.444332998997,
+                  "residual": 0.4606635414638731
+                },
+                {
+                  "index": 3,
+                  "target": 11881.183270255937,
+                  "observed": 11880.641925777332,
+                  "residual": -0.5413444786045147
+                },
+                {
+                  "index": 5,
+                  "target": 12580.78406865913,
+                  "observed": 12580.74222668004,
+                  "residual": -0.04184197908944043
+                }
+              ]
+            },
+            {
+              "id": "M",
+              "matches": [
+                {
+                  "index": 1,
+                  "target": 10915.298244508294,
+                  "observed": 10915.338645418327,
+                  "residual": 0.04040091003298585
+                },
+                {
+                  "index": 2,
+                  "target": 11315.497845306698,
+                  "observed": 11315.737051792828,
+                  "residual": 0.23920648613056983
+                },
+                {
+                  "index": 5,
+                  "target": 12015.09864370989,
+                  "observed": 12014.940239043824,
+                  "residual": -0.15840466606641712
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "x": 600,
+          "y": 600,
+          "delay": 480,
+          "rms": 0.39096806820168634,
+          "records": [
+            {
+              "id": "B",
+              "matches": [
+                {
+                  "index": 2,
+                  "target": 11611.370849898476,
+                  "observed": 11611.83550651956,
+                  "residual": 0.46465662108312245
+                },
+                {
+                  "index": 4,
+                  "target": 12011.57045069688,
+                  "observed": 12011.033099297894,
+                  "residual": -0.5373513989852654
+                },
+                {
+                  "index": 6,
+                  "target": 12711.171249100073,
+                  "observed": 12711.133400200602,
+                  "residual": -0.0378488994701911
+                }
+              ]
+            },
+            {
+              "id": "M",
+              "matches": [
+                {
+                  "index": 3,
+                  "target": 11611.370849898476,
+                  "observed": 11611.553784860558,
+                  "residual": 0.18293496208207216
+                },
+                {
+                  "index": 4,
+                  "target": 12011.57045069688,
+                  "observed": 12010.956175298805,
+                  "residual": -0.6142753980748239
+                },
+                {
+                  "index": 6,
+                  "target": 12711.171249100073,
+                  "observed": 12711.155378486055,
+                  "residual": -0.01587061401733081
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "verdict": "Ambiguous",
+      "missing": [],
+      "units": "ms",
+      "locations": [
+        "300,900",
+        "600,600"
+      ]
+    },
+    "frozen": {
+      "mission": {
+        "name": "Mirror Basin",
+        "energy": 8,
+        "speed": 1500,
+        "clocks": {
+          "Kite": [
+            1800,
+            21840
+          ],
+          "Bell": [
+            -3300,
+            16640
+          ],
+          "Moth": [
+            650,
+            20730
+          ]
+        },
+        "nodes": {
+          "Kite": [
+            0,
+            0
+          ],
+          "Bell": [
+            1200,
+            0
+          ],
+          "Moth": [
+            0,
+            1200
+          ],
+          "Ice": [
+            1200,
+            1200
+          ]
+        },
+        "grid": [
+          300,
+          600,
+          900,
+          1200,
+          1500
+        ],
+        "delays": [
+          0,
+          160,
+          320,
+          480
+        ],
+        "tolerance": 12,
+        "packets": [
+          {
+            "id": "TX",
+            "source": "Kite",
+            "value": 10,
+            "peaks": [
+              11820,
+              12221,
+              12922
+            ]
+          },
+          {
+            "id": "B",
+            "source": "Bell",
+            "value": 12,
+            "peaks": [
+              8147,
+              8277,
+              8545,
+              8675,
+              9243,
+              9373
+            ]
+          },
+          {
+            "id": "M",
+            "source": "Moth",
+            "value": 12,
+            "peaks": [
+              11609,
+              12011,
+              12308,
+              12709,
+              12713,
+              13412
+            ]
+          },
+          {
+            "id": "MAP",
+            "source": "Moth",
+            "value": 9
+          },
+          {
+            "id": "ICE",
+            "source": "Bell",
+            "value": 8
+          },
+          {
+            "id": "LOG",
+            "source": "Kite",
+            "value": 7
+          }
+        ],
+        "windows": [
+          {
+            "id": "R1",
+            "sender": "Kite",
+            "receiver": "Bell",
+            "cost": 1,
+            "noise": 15,
+            "range": 6,
+            "turbulence": 10
+          },
+          {
+            "id": "R2",
+            "sender": "Bell",
+            "receiver": "Ice",
+            "cost": 2,
+            "noise": 17,
+            "range": 10,
+            "turbulence": 44
+          },
+          {
+            "id": "R3",
+            "sender": "Moth",
+            "receiver": "Ice",
+            "cost": 3,
+            "noise": 61,
+            "range": 20,
+            "turbulence": 23
+          },
+          {
+            "id": "R4",
+            "sender": "Bell",
+            "receiver": "Ice",
+            "cost": 2,
+            "noise": 32,
+            "range": 14,
+            "turbulence": 40
+          },
+          {
+            "id": "R5",
+            "sender": "Bell",
+            "receiver": "Ice",
+            "cost": 2,
+            "noise": 28,
+            "range": 14,
+            "turbulence": 36
+          }
+        ],
+        "sets": [
+          {
+            "id": "Trace",
+            "requires": [
+              "TX",
+              "B",
+              "M"
+            ],
+            "bonus": 38
+          },
+          {
+            "id": "Terrain",
+            "requires": [
+              "MAP",
+              "ICE"
+            ],
+            "bonus": 18
+          },
+          {
+            "id": "Provenance",
+            "requires": [
+              "TX",
+              "LOG"
+            ],
+            "bonus": 11
+          }
+        ]
+      },
+      "model": {
+        "version": "logit-2",
+        "w": [
+          5.446304553779209,
+          -4.086299015328677,
+          -1.7276385755204098,
+          -2.7108778544219274
+        ],
+        "constant": 0.655,
+        "developmentBrier": 0.18950505254225378,
+        "trainingRows": 1200,
+        "features": [
+          "bias",
+          "noise/100",
+          "turbulence/100",
+          "range/25"
+        ],
+        "command": "npm run train",
+        "archive": "ba12c7390eb96df3f3ce793f00ef1869317f20b7764e77586bf99c542fde7cd4"
+      }
+    }
+  },
+  "events": [
+    {
+      "seq": 47,
+      "dive": "mirror-demo",
+      "version": 1,
+      "actor": "pilot",
+      "key": "ed4ec94d-ab19-4656-bcef-27ca3486cdfa",
+      "command": {
+        "key": "ed4ec94d-ab19-4656-bcef-27ca3486cdfa",
+        "version": 0,
+        "action": "launch"
+      },
+      "snapshot": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": []
+        },
+        "step": 0,
+        "energy": 8,
+        "phase": "Open",
+        "version": 1,
+        "pending": "",
+        "receipts": []
+      },
+      "response": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": []
+        },
+        "step": 0,
+        "energy": 8,
+        "phase": "Open",
+        "version": 1,
+        "pending": "",
+        "receipts": [],
+        "absent": [
+          {
+            "packet": "TX",
+            "holders": [
+              "Kite"
+            ],
+            "reachable": true
+          },
+          {
+            "packet": "B",
+            "holders": [
+              "Bell"
+            ],
+            "reachable": true
+          },
+          {
+            "packet": "M",
+            "holders": [
+              "Moth"
+            ],
+            "reachable": true
+          }
+        ],
+        "window": {
+          "id": "R1",
+          "sender": "Kite",
+          "receiver": "Bell",
+          "cost": 1,
+          "noise": 15,
+          "range": 6,
+          "turbulence": 10
+        },
+        "available": [
+          "TX",
+          "LOG"
+        ],
+        "score": {
+          "base": 0,
+          "bonuses": [
+            {
+              "id": "Trace",
+              "missing": [
+                "TX",
+                "B",
+                "M"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Terrain",
+              "missing": [
+                "MAP",
+                "ICE"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Provenance",
+              "missing": [
+                "TX",
+                "LOG"
+              ],
+              "points": 0
+            }
+          ],
+          "total": 0
+        },
+        "science": {
+          "readings": [],
+          "fits": [],
+          "verdict": "Insufficient",
+          "missing": [
+            "TX",
+            "B",
+            "M"
+          ],
+          "units": "ms",
+          "locations": []
+        }
+      },
+      "request": "f4e5fa63-e0cb-4380-b9c4-497430ab9729",
+      "at": "2026-12-31T10:06:58.960Z"
+    },
+    {
+      "seq": 48,
+      "dive": "mirror-demo",
+      "version": 2,
+      "actor": "pilot",
+      "key": "8f822f1e-24ef-43fe-b5ed-cf1bc7bacb08",
+      "command": {
+        "key": "8f822f1e-24ef-43fe-b5ed-cf1bc7bacb08",
+        "version": 1,
+        "action": "send",
+        "packet": "TX"
+      },
+      "snapshot": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": []
+        },
+        "step": 0,
+        "energy": 7,
+        "phase": "InTransit",
+        "version": 2,
+        "pending": "TX",
+        "receipts": []
+      },
+      "response": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": []
+        },
+        "step": 0,
+        "energy": 7,
+        "phase": "InTransit",
+        "version": 2,
+        "pending": "TX",
+        "receipts": [],
+        "absent": [
+          {
+            "packet": "TX",
+            "holders": [
+              "Kite"
+            ],
+            "reachable": true
+          },
+          {
+            "packet": "B",
+            "holders": [
+              "Bell"
+            ],
+            "reachable": true
+          },
+          {
+            "packet": "M",
+            "holders": [
+              "Moth"
+            ],
+            "reachable": true
+          }
+        ],
+        "window": {
+          "id": "R1",
+          "sender": "Kite",
+          "receiver": "Bell",
+          "cost": 1,
+          "noise": 15,
+          "range": 6,
+          "turbulence": 10
+        },
+        "available": [],
+        "score": {
+          "base": 0,
+          "bonuses": [
+            {
+              "id": "Trace",
+              "missing": [
+                "TX",
+                "B",
+                "M"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Terrain",
+              "missing": [
+                "MAP",
+                "ICE"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Provenance",
+              "missing": [
+                "TX",
+                "LOG"
+              ],
+              "points": 0
+            }
+          ],
+          "total": 0
+        },
+        "science": {
+          "readings": [],
+          "fits": [],
+          "verdict": "Insufficient",
+          "missing": [
+            "TX",
+            "B",
+            "M"
+          ],
+          "units": "ms",
+          "locations": []
+        }
+      },
+      "request": "4ecc871c-9720-4c14-9772-c45da65e627d",
+      "at": "2026-12-31T10:06:58.971Z"
+    },
+    {
+      "seq": 49,
+      "dive": "mirror-demo",
+      "version": 3,
+      "actor": "relay",
+      "key": "9809f642-6060-4988-9db0-8f328a973a72",
+      "command": {
+        "key": "9809f642-6060-4988-9db0-8f328a973a72",
+        "version": 2,
+        "action": "resolve",
+        "outcome": "received"
+      },
+      "snapshot": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": []
+        },
+        "step": 1,
+        "energy": 7,
+        "phase": "Open",
+        "version": 3,
+        "pending": "",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          }
+        ]
+      },
+      "response": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": []
+        },
+        "step": 1,
+        "energy": 7,
+        "phase": "Open",
+        "version": 3,
+        "pending": "",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          }
+        ],
+        "absent": [
+          {
+            "packet": "TX",
+            "holders": [
+              "Kite",
+              "Bell"
+            ],
+            "reachable": true
+          },
+          {
+            "packet": "B",
+            "holders": [
+              "Bell"
+            ],
+            "reachable": true
+          },
+          {
+            "packet": "M",
+            "holders": [
+              "Moth"
+            ],
+            "reachable": true
+          }
+        ],
+        "window": {
+          "id": "R2",
+          "sender": "Bell",
+          "receiver": "Ice",
+          "cost": 2,
+          "noise": 17,
+          "range": 10,
+          "turbulence": 44
+        },
+        "available": [
+          "B",
+          "ICE",
+          "TX"
+        ],
+        "score": {
+          "base": 0,
+          "bonuses": [
+            {
+              "id": "Trace",
+              "missing": [
+                "TX",
+                "B",
+                "M"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Terrain",
+              "missing": [
+                "MAP",
+                "ICE"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Provenance",
+              "missing": [
+                "TX",
+                "LOG"
+              ],
+              "points": 0
+            }
+          ],
+          "total": 0
+        },
+        "science": {
+          "readings": [],
+          "fits": [],
+          "verdict": "Insufficient",
+          "missing": [
+            "TX",
+            "B",
+            "M"
+          ],
+          "units": "ms",
+          "locations": []
+        }
+      },
+      "request": "c03f397d-54a8-4796-a6dc-d92639ab2a60",
+      "at": "2026-12-31T10:06:58.977Z"
+    },
+    {
+      "seq": 50,
+      "dive": "mirror-demo",
+      "version": 4,
+      "actor": "pilot",
+      "key": "690aeecd-5235-4d9b-806b-c2efdc1f6aa3",
+      "command": {
+        "key": "690aeecd-5235-4d9b-806b-c2efdc1f6aa3",
+        "version": 3,
+        "action": "send",
+        "packet": "B"
+      },
+      "snapshot": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": []
+        },
+        "step": 1,
+        "energy": 5,
+        "phase": "InTransit",
+        "version": 4,
+        "pending": "B",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          }
+        ]
+      },
+      "response": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": []
+        },
+        "step": 1,
+        "energy": 5,
+        "phase": "InTransit",
+        "version": 4,
+        "pending": "B",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          }
+        ],
+        "absent": [
+          {
+            "packet": "TX",
+            "holders": [
+              "Kite",
+              "Bell"
+            ],
+            "reachable": true
+          },
+          {
+            "packet": "B",
+            "holders": [
+              "Bell"
+            ],
+            "reachable": true
+          },
+          {
+            "packet": "M",
+            "holders": [
+              "Moth"
+            ],
+            "reachable": true
+          }
+        ],
+        "window": {
+          "id": "R2",
+          "sender": "Bell",
+          "receiver": "Ice",
+          "cost": 2,
+          "noise": 17,
+          "range": 10,
+          "turbulence": 44
+        },
+        "available": [],
+        "score": {
+          "base": 0,
+          "bonuses": [
+            {
+              "id": "Trace",
+              "missing": [
+                "TX",
+                "B",
+                "M"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Terrain",
+              "missing": [
+                "MAP",
+                "ICE"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Provenance",
+              "missing": [
+                "TX",
+                "LOG"
+              ],
+              "points": 0
+            }
+          ],
+          "total": 0
+        },
+        "science": {
+          "readings": [],
+          "fits": [],
+          "verdict": "Insufficient",
+          "missing": [
+            "TX",
+            "B",
+            "M"
+          ],
+          "units": "ms",
+          "locations": []
+        }
+      },
+      "request": "011f66f4-f117-453d-8fdc-4785846b6e25",
+      "at": "2026-12-31T10:06:58.984Z"
+    },
+    {
+      "seq": 51,
+      "dive": "mirror-demo",
+      "version": 5,
+      "actor": "relay",
+      "key": "67dcc80b-edb2-4411-bf8f-89f140620a7d",
+      "command": {
+        "key": "67dcc80b-edb2-4411-bf8f-89f140620a7d",
+        "version": 4,
+        "action": "resolve",
+        "outcome": "received"
+      },
+      "snapshot": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B"
+          ]
+        },
+        "step": 2,
+        "energy": 5,
+        "phase": "Open",
+        "version": 5,
+        "pending": "",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          }
+        ]
+      },
+      "response": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B"
+          ]
+        },
+        "step": 2,
+        "energy": 5,
+        "phase": "Open",
+        "version": 5,
+        "pending": "",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          }
+        ],
+        "absent": [
+          {
+            "packet": "TX",
+            "holders": [
+              "Kite",
+              "Bell"
+            ],
+            "reachable": true
+          },
+          {
+            "packet": "M",
+            "holders": [
+              "Moth"
+            ],
+            "reachable": true
+          }
+        ],
+        "window": {
+          "id": "R3",
+          "sender": "Moth",
+          "receiver": "Ice",
+          "cost": 3,
+          "noise": 61,
+          "range": 20,
+          "turbulence": 23
+        },
+        "available": [
+          "M",
+          "MAP"
+        ],
+        "score": {
+          "base": 12,
+          "bonuses": [
+            {
+              "id": "Trace",
+              "missing": [
+                "TX",
+                "M"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Terrain",
+              "missing": [
+                "MAP",
+                "ICE"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Provenance",
+              "missing": [
+                "TX",
+                "LOG"
+              ],
+              "points": 0
+            }
+          ],
+          "total": 12
+        },
+        "science": {
+          "readings": [
+            {
+              "id": "B",
+              "node": "Bell",
+              "raw": [
+                8147,
+                8277,
+                8545,
+                8675,
+                9243,
+                9373
+              ],
+              "times": [
+                11481.444332998997,
+                11611.83550651956,
+                11880.641925777332,
+                12011.033099297894,
+                12580.74222668004,
+                12711.133400200602
+              ]
+            }
+          ],
+          "fits": [],
+          "verdict": "Insufficient",
+          "missing": [
+            "TX",
+            "M"
+          ],
+          "units": "ms",
+          "locations": []
+        }
+      },
+      "request": "ec9839dc-a8db-4add-ad5c-fa97ba32d65f",
+      "at": "2026-12-31T10:06:58.989Z"
+    },
+    {
+      "seq": 52,
+      "dive": "mirror-demo",
+      "version": 6,
+      "actor": "pilot",
+      "key": "96302037-7b2f-4b3b-82fe-82d278753b2b",
+      "command": {
+        "key": "96302037-7b2f-4b3b-82fe-82d278753b2b",
+        "version": 5,
+        "action": "send",
+        "packet": "M"
+      },
+      "snapshot": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B"
+          ]
+        },
+        "step": 2,
+        "energy": 2,
+        "phase": "InTransit",
+        "version": 6,
+        "pending": "M",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          }
+        ]
+      },
+      "response": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B"
+          ]
+        },
+        "step": 2,
+        "energy": 2,
+        "phase": "InTransit",
+        "version": 6,
+        "pending": "M",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          }
+        ],
+        "absent": [
+          {
+            "packet": "TX",
+            "holders": [
+              "Kite",
+              "Bell"
+            ],
+            "reachable": true
+          },
+          {
+            "packet": "M",
+            "holders": [
+              "Moth"
+            ],
+            "reachable": true
+          }
+        ],
+        "window": {
+          "id": "R3",
+          "sender": "Moth",
+          "receiver": "Ice",
+          "cost": 3,
+          "noise": 61,
+          "range": 20,
+          "turbulence": 23
+        },
+        "available": [],
+        "score": {
+          "base": 12,
+          "bonuses": [
+            {
+              "id": "Trace",
+              "missing": [
+                "TX",
+                "M"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Terrain",
+              "missing": [
+                "MAP",
+                "ICE"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Provenance",
+              "missing": [
+                "TX",
+                "LOG"
+              ],
+              "points": 0
+            }
+          ],
+          "total": 12
+        },
+        "science": {
+          "readings": [
+            {
+              "id": "B",
+              "node": "Bell",
+              "raw": [
+                8147,
+                8277,
+                8545,
+                8675,
+                9243,
+                9373
+              ],
+              "times": [
+                11481.444332998997,
+                11611.83550651956,
+                11880.641925777332,
+                12011.033099297894,
+                12580.74222668004,
+                12711.133400200602
+              ]
+            }
+          ],
+          "fits": [],
+          "verdict": "Insufficient",
+          "missing": [
+            "TX",
+            "M"
+          ],
+          "units": "ms",
+          "locations": []
+        }
+      },
+      "request": "54b29a22-ddc1-4d42-9439-9168a59db0aa",
+      "at": "2026-12-31T10:06:58.996Z"
+    },
+    {
+      "seq": 53,
+      "dive": "mirror-demo",
+      "version": 7,
+      "actor": "relay",
+      "key": "f84dc826-ef34-4709-b4c9-1e98fa9e77b5",
+      "command": {
+        "key": "f84dc826-ef34-4709-b4c9-1e98fa9e77b5",
+        "version": 6,
+        "action": "resolve",
+        "outcome": "received"
+      },
+      "snapshot": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B",
+            "M"
+          ]
+        },
+        "step": 3,
+        "energy": 2,
+        "phase": "Open",
+        "version": 7,
+        "pending": "",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          },
+          {
+            "window": "R3",
+            "packet": "M",
+            "result": "received"
+          }
+        ]
+      },
+      "response": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B",
+            "M"
+          ]
+        },
+        "step": 3,
+        "energy": 2,
+        "phase": "Open",
+        "version": 7,
+        "pending": "",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          },
+          {
+            "window": "R3",
+            "packet": "M",
+            "result": "received"
+          }
+        ],
+        "absent": [
+          {
+            "packet": "TX",
+            "holders": [
+              "Kite",
+              "Bell"
+            ],
+            "reachable": true
+          }
+        ],
+        "window": {
+          "id": "R4",
+          "sender": "Bell",
+          "receiver": "Ice",
+          "cost": 2,
+          "noise": 32,
+          "range": 14,
+          "turbulence": 40
+        },
+        "available": [
+          "ICE",
+          "TX"
+        ],
+        "score": {
+          "base": 24,
+          "bonuses": [
+            {
+              "id": "Trace",
+              "missing": [
+                "TX"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Terrain",
+              "missing": [
+                "MAP",
+                "ICE"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Provenance",
+              "missing": [
+                "TX",
+                "LOG"
+              ],
+              "points": 0
+            }
+          ],
+          "total": 24
+        },
+        "science": {
+          "readings": [
+            {
+              "id": "B",
+              "node": "Bell",
+              "raw": [
+                8147,
+                8277,
+                8545,
+                8675,
+                9243,
+                9373
+              ],
+              "times": [
+                11481.444332998997,
+                11611.83550651956,
+                11880.641925777332,
+                12011.033099297894,
+                12580.74222668004,
+                12711.133400200602
+              ]
+            },
+            {
+              "id": "M",
+              "node": "Moth",
+              "raw": [
+                11609,
+                12011,
+                12308,
+                12709,
+                12713,
+                13412
+              ],
+              "times": [
+                10915.338645418327,
+                11315.737051792828,
+                11611.553784860558,
+                12010.956175298805,
+                12014.940239043824,
+                12711.155378486055
+              ]
+            }
+          ],
+          "fits": [],
+          "verdict": "Insufficient",
+          "missing": [
+            "TX"
+          ],
+          "units": "ms",
+          "locations": []
+        }
+      },
+      "request": "804ea775-023a-4cd9-8f42-87aa6e6966cc",
+      "at": "2026-12-31T10:06:59.005Z"
+    },
+    {
+      "seq": 54,
+      "dive": "mirror-demo",
+      "version": 8,
+      "actor": "pilot",
+      "key": "239d6539-9fcc-43b5-9318-71520c5cd220",
+      "command": {
+        "key": "239d6539-9fcc-43b5-9318-71520c5cd220",
+        "version": 7,
+        "action": "send",
+        "packet": "TX"
+      },
+      "snapshot": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B",
+            "M"
+          ]
+        },
+        "step": 3,
+        "energy": 0,
+        "phase": "InTransit",
+        "version": 8,
+        "pending": "TX",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          },
+          {
+            "window": "R3",
+            "packet": "M",
+            "result": "received"
+          }
+        ]
+      },
+      "response": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B",
+            "M"
+          ]
+        },
+        "step": 3,
+        "energy": 0,
+        "phase": "InTransit",
+        "version": 8,
+        "pending": "TX",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          },
+          {
+            "window": "R3",
+            "packet": "M",
+            "result": "received"
+          }
+        ],
+        "absent": [
+          {
+            "packet": "TX",
+            "holders": [
+              "Kite",
+              "Bell"
+            ],
+            "reachable": true
+          }
+        ],
+        "window": {
+          "id": "R4",
+          "sender": "Bell",
+          "receiver": "Ice",
+          "cost": 2,
+          "noise": 32,
+          "range": 14,
+          "turbulence": 40
+        },
+        "available": [],
+        "score": {
+          "base": 24,
+          "bonuses": [
+            {
+              "id": "Trace",
+              "missing": [
+                "TX"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Terrain",
+              "missing": [
+                "MAP",
+                "ICE"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Provenance",
+              "missing": [
+                "TX",
+                "LOG"
+              ],
+              "points": 0
+            }
+          ],
+          "total": 24
+        },
+        "science": {
+          "readings": [
+            {
+              "id": "B",
+              "node": "Bell",
+              "raw": [
+                8147,
+                8277,
+                8545,
+                8675,
+                9243,
+                9373
+              ],
+              "times": [
+                11481.444332998997,
+                11611.83550651956,
+                11880.641925777332,
+                12011.033099297894,
+                12580.74222668004,
+                12711.133400200602
+              ]
+            },
+            {
+              "id": "M",
+              "node": "Moth",
+              "raw": [
+                11609,
+                12011,
+                12308,
+                12709,
+                12713,
+                13412
+              ],
+              "times": [
+                10915.338645418327,
+                11315.737051792828,
+                11611.553784860558,
+                12010.956175298805,
+                12014.940239043824,
+                12711.155378486055
+              ]
+            }
+          ],
+          "fits": [],
+          "verdict": "Insufficient",
+          "missing": [
+            "TX"
+          ],
+          "units": "ms",
+          "locations": []
+        }
+      },
+      "request": "0da23a8f-f89b-4c1e-8b0e-763549d90d41",
+      "at": "2026-12-31T10:06:59.011Z"
+    },
+    {
+      "seq": 55,
+      "dive": "mirror-demo",
+      "version": 9,
+      "actor": "relay",
+      "key": "84e073eb-7d73-4df9-8e2b-9e30f52104a7",
+      "command": {
+        "key": "84e073eb-7d73-4df9-8e2b-9e30f52104a7",
+        "version": 8,
+        "action": "resolve",
+        "outcome": "received"
+      },
+      "snapshot": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B",
+            "M",
+            "TX"
+          ]
+        },
+        "step": 4,
+        "energy": 0,
+        "phase": "Open",
+        "version": 9,
+        "pending": "",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          },
+          {
+            "window": "R3",
+            "packet": "M",
+            "result": "received"
+          },
+          {
+            "window": "R4",
+            "packet": "TX",
+            "result": "received"
+          }
+        ]
+      },
+      "response": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B",
+            "M",
+            "TX"
+          ]
+        },
+        "step": 4,
+        "energy": 0,
+        "phase": "Open",
+        "version": 9,
+        "pending": "",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          },
+          {
+            "window": "R3",
+            "packet": "M",
+            "result": "received"
+          },
+          {
+            "window": "R4",
+            "packet": "TX",
+            "result": "received"
+          }
+        ],
+        "absent": [],
+        "window": {
+          "id": "R5",
+          "sender": "Bell",
+          "receiver": "Ice",
+          "cost": 2,
+          "noise": 28,
+          "range": 14,
+          "turbulence": 36
+        },
+        "available": [],
+        "score": {
+          "base": 34,
+          "bonuses": [
+            {
+              "id": "Trace",
+              "missing": [],
+              "points": 38
+            },
+            {
+              "id": "Terrain",
+              "missing": [
+                "MAP",
+                "ICE"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Provenance",
+              "missing": [
+                "LOG"
+              ],
+              "points": 0
+            }
+          ],
+          "total": 72
+        },
+        "science": {
+          "readings": [
+            {
+              "id": "TX",
+              "node": "Kite",
+              "raw": [
+                11820,
+                12221,
+                12922
+              ],
+              "times": [
+                10000,
+                10400.199600798403,
+                11099.800399201597
+              ]
+            },
+            {
+              "id": "B",
+              "node": "Bell",
+              "raw": [
+                8147,
+                8277,
+                8545,
+                8675,
+                9243,
+                9373
+              ],
+              "times": [
+                11481.444332998997,
+                11611.83550651956,
+                11880.641925777332,
+                12011.033099297894,
+                12580.74222668004,
+                12711.133400200602
+              ]
+            },
+            {
+              "id": "M",
+              "node": "Moth",
+              "raw": [
+                11609,
+                12011,
+                12308,
+                12709,
+                12713,
+                13412
+              ],
+              "times": [
+                10915.338645418327,
+                11315.737051792828,
+                11611.553784860558,
+                12010.956175298805,
+                12014.940239043824,
+                12711.155378486055
+              ]
+            }
+          ],
+          "fits": [
+            {
+              "x": 300,
+              "y": 900,
+              "delay": 0,
+              "rms": 0.31383634507329705,
+              "records": [
+                {
+                  "id": "B",
+                  "matches": [
+                    {
+                      "index": 1,
+                      "target": 11480.983669457533,
+                      "observed": 11481.444332998997,
+                      "residual": 0.4606635414638731
+                    },
+                    {
+                      "index": 3,
+                      "target": 11881.183270255937,
+                      "observed": 11880.641925777332,
+                      "residual": -0.5413444786045147
+                    },
+                    {
+                      "index": 5,
+                      "target": 12580.78406865913,
+                      "observed": 12580.74222668004,
+                      "residual": -0.04184197908944043
+                    }
+                  ]
+                },
+                {
+                  "id": "M",
+                  "matches": [
+                    {
+                      "index": 1,
+                      "target": 10915.298244508294,
+                      "observed": 10915.338645418327,
+                      "residual": 0.04040091003298585
+                    },
+                    {
+                      "index": 2,
+                      "target": 11315.497845306698,
+                      "observed": 11315.737051792828,
+                      "residual": 0.23920648613056983
+                    },
+                    {
+                      "index": 5,
+                      "target": 12015.09864370989,
+                      "observed": 12014.940239043824,
+                      "residual": -0.15840466606641712
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "x": 600,
+              "y": 600,
+              "delay": 480,
+              "rms": 0.39096806820168634,
+              "records": [
+                {
+                  "id": "B",
+                  "matches": [
+                    {
+                      "index": 2,
+                      "target": 11611.370849898476,
+                      "observed": 11611.83550651956,
+                      "residual": 0.46465662108312245
+                    },
+                    {
+                      "index": 4,
+                      "target": 12011.57045069688,
+                      "observed": 12011.033099297894,
+                      "residual": -0.5373513989852654
+                    },
+                    {
+                      "index": 6,
+                      "target": 12711.171249100073,
+                      "observed": 12711.133400200602,
+                      "residual": -0.0378488994701911
+                    }
+                  ]
+                },
+                {
+                  "id": "M",
+                  "matches": [
+                    {
+                      "index": 3,
+                      "target": 11611.370849898476,
+                      "observed": 11611.553784860558,
+                      "residual": 0.18293496208207216
+                    },
+                    {
+                      "index": 4,
+                      "target": 12011.57045069688,
+                      "observed": 12010.956175298805,
+                      "residual": -0.6142753980748239
+                    },
+                    {
+                      "index": 6,
+                      "target": 12711.171249100073,
+                      "observed": 12711.155378486055,
+                      "residual": -0.01587061401733081
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "verdict": "Ambiguous",
+          "missing": [],
+          "units": "ms",
+          "locations": [
+            "300,900",
+            "600,600"
+          ]
+        }
+      },
+      "request": "5053f46e-1af0-4362-9bd6-339d74f84965",
+      "at": "2026-12-31T10:06:59.018Z"
+    },
+    {
+      "seq": 56,
+      "dive": "mirror-demo",
+      "version": 10,
+      "actor": "pilot",
+      "key": "3cf57da2-1022-487e-a909-8f1bd0f093ae",
+      "command": {
+        "key": "3cf57da2-1022-487e-a909-8f1bd0f093ae",
+        "version": 9,
+        "action": "wait"
+      },
+      "snapshot": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B",
+            "M",
+            "TX"
+          ]
+        },
+        "step": 5,
+        "energy": 0,
+        "phase": "Review",
+        "version": 10,
+        "pending": "",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          },
+          {
+            "window": "R3",
+            "packet": "M",
+            "result": "received"
+          },
+          {
+            "window": "R4",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R5",
+            "packet": "",
+            "result": "skipped"
+          }
+        ]
+      },
+      "response": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B",
+            "M",
+            "TX"
+          ]
+        },
+        "step": 5,
+        "energy": 0,
+        "phase": "Review",
+        "version": 10,
+        "pending": "",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          },
+          {
+            "window": "R3",
+            "packet": "M",
+            "result": "received"
+          },
+          {
+            "window": "R4",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R5",
+            "packet": "",
+            "result": "skipped"
+          }
+        ],
+        "absent": [],
+        "window": null,
+        "available": [],
+        "score": {
+          "base": 34,
+          "bonuses": [
+            {
+              "id": "Trace",
+              "missing": [],
+              "points": 38
+            },
+            {
+              "id": "Terrain",
+              "missing": [
+                "MAP",
+                "ICE"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Provenance",
+              "missing": [
+                "LOG"
+              ],
+              "points": 0
+            }
+          ],
+          "total": 72
+        },
+        "science": {
+          "readings": [
+            {
+              "id": "TX",
+              "node": "Kite",
+              "raw": [
+                11820,
+                12221,
+                12922
+              ],
+              "times": [
+                10000,
+                10400.199600798403,
+                11099.800399201597
+              ]
+            },
+            {
+              "id": "B",
+              "node": "Bell",
+              "raw": [
+                8147,
+                8277,
+                8545,
+                8675,
+                9243,
+                9373
+              ],
+              "times": [
+                11481.444332998997,
+                11611.83550651956,
+                11880.641925777332,
+                12011.033099297894,
+                12580.74222668004,
+                12711.133400200602
+              ]
+            },
+            {
+              "id": "M",
+              "node": "Moth",
+              "raw": [
+                11609,
+                12011,
+                12308,
+                12709,
+                12713,
+                13412
+              ],
+              "times": [
+                10915.338645418327,
+                11315.737051792828,
+                11611.553784860558,
+                12010.956175298805,
+                12014.940239043824,
+                12711.155378486055
+              ]
+            }
+          ],
+          "fits": [
+            {
+              "x": 300,
+              "y": 900,
+              "delay": 0,
+              "rms": 0.31383634507329705,
+              "records": [
+                {
+                  "id": "B",
+                  "matches": [
+                    {
+                      "index": 1,
+                      "target": 11480.983669457533,
+                      "observed": 11481.444332998997,
+                      "residual": 0.4606635414638731
+                    },
+                    {
+                      "index": 3,
+                      "target": 11881.183270255937,
+                      "observed": 11880.641925777332,
+                      "residual": -0.5413444786045147
+                    },
+                    {
+                      "index": 5,
+                      "target": 12580.78406865913,
+                      "observed": 12580.74222668004,
+                      "residual": -0.04184197908944043
+                    }
+                  ]
+                },
+                {
+                  "id": "M",
+                  "matches": [
+                    {
+                      "index": 1,
+                      "target": 10915.298244508294,
+                      "observed": 10915.338645418327,
+                      "residual": 0.04040091003298585
+                    },
+                    {
+                      "index": 2,
+                      "target": 11315.497845306698,
+                      "observed": 11315.737051792828,
+                      "residual": 0.23920648613056983
+                    },
+                    {
+                      "index": 5,
+                      "target": 12015.09864370989,
+                      "observed": 12014.940239043824,
+                      "residual": -0.15840466606641712
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "x": 600,
+              "y": 600,
+              "delay": 480,
+              "rms": 0.39096806820168634,
+              "records": [
+                {
+                  "id": "B",
+                  "matches": [
+                    {
+                      "index": 2,
+                      "target": 11611.370849898476,
+                      "observed": 11611.83550651956,
+                      "residual": 0.46465662108312245
+                    },
+                    {
+                      "index": 4,
+                      "target": 12011.57045069688,
+                      "observed": 12011.033099297894,
+                      "residual": -0.5373513989852654
+                    },
+                    {
+                      "index": 6,
+                      "target": 12711.171249100073,
+                      "observed": 12711.133400200602,
+                      "residual": -0.0378488994701911
+                    }
+                  ]
+                },
+                {
+                  "id": "M",
+                  "matches": [
+                    {
+                      "index": 3,
+                      "target": 11611.370849898476,
+                      "observed": 11611.553784860558,
+                      "residual": 0.18293496208207216
+                    },
+                    {
+                      "index": 4,
+                      "target": 12011.57045069688,
+                      "observed": 12010.956175298805,
+                      "residual": -0.6142753980748239
+                    },
+                    {
+                      "index": 6,
+                      "target": 12711.171249100073,
+                      "observed": 12711.155378486055,
+                      "residual": -0.01587061401733081
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "verdict": "Ambiguous",
+          "missing": [],
+          "units": "ms",
+          "locations": [
+            "300,900",
+            "600,600"
+          ]
+        }
+      },
+      "request": "dcc4c650-5431-4798-aaa5-fce128515028",
+      "at": "2026-12-31T10:06:59.027Z"
+    },
+    {
+      "seq": 57,
+      "dive": "mirror-demo",
+      "version": 11,
+      "actor": "scientist",
+      "key": "d650a3f0-6cf4-4e64-9495-7bd00ae6dba3",
+      "command": {
+        "key": "d650a3f0-6cf4-4e64-9495-7bd00ae6dba3",
+        "version": 10,
+        "action": "publish"
+      },
+      "snapshot": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B",
+            "M",
+            "TX"
+          ]
+        },
+        "step": 5,
+        "energy": 0,
+        "phase": "Published",
+        "version": 11,
+        "pending": "",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          },
+          {
+            "window": "R3",
+            "packet": "M",
+            "result": "received"
+          },
+          {
+            "window": "R4",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R5",
+            "packet": "",
+            "result": "skipped"
+          }
+        ]
+      },
+      "response": {
+        "copies": {
+          "Kite": [
+            "TX",
+            "LOG"
+          ],
+          "Bell": [
+            "B",
+            "ICE",
+            "TX"
+          ],
+          "Moth": [
+            "M",
+            "MAP"
+          ],
+          "Ice": [
+            "B",
+            "M",
+            "TX"
+          ]
+        },
+        "step": 5,
+        "energy": 0,
+        "phase": "Published",
+        "version": 11,
+        "pending": "",
+        "receipts": [
+          {
+            "window": "R1",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R2",
+            "packet": "B",
+            "result": "received"
+          },
+          {
+            "window": "R3",
+            "packet": "M",
+            "result": "received"
+          },
+          {
+            "window": "R4",
+            "packet": "TX",
+            "result": "received"
+          },
+          {
+            "window": "R5",
+            "packet": "",
+            "result": "skipped"
+          }
+        ],
+        "absent": [],
+        "window": null,
+        "available": [],
+        "score": {
+          "base": 34,
+          "bonuses": [
+            {
+              "id": "Trace",
+              "missing": [],
+              "points": 38
+            },
+            {
+              "id": "Terrain",
+              "missing": [
+                "MAP",
+                "ICE"
+              ],
+              "points": 0
+            },
+            {
+              "id": "Provenance",
+              "missing": [
+                "LOG"
+              ],
+              "points": 0
+            }
+          ],
+          "total": 72
+        },
+        "science": {
+          "readings": [
+            {
+              "id": "TX",
+              "node": "Kite",
+              "raw": [
+                11820,
+                12221,
+                12922
+              ],
+              "times": [
+                10000,
+                10400.199600798403,
+                11099.800399201597
+              ]
+            },
+            {
+              "id": "B",
+              "node": "Bell",
+              "raw": [
+                8147,
+                8277,
+                8545,
+                8675,
+                9243,
+                9373
+              ],
+              "times": [
+                11481.444332998997,
+                11611.83550651956,
+                11880.641925777332,
+                12011.033099297894,
+                12580.74222668004,
+                12711.133400200602
+              ]
+            },
+            {
+              "id": "M",
+              "node": "Moth",
+              "raw": [
+                11609,
+                12011,
+                12308,
+                12709,
+                12713,
+                13412
+              ],
+              "times": [
+                10915.338645418327,
+                11315.737051792828,
+                11611.553784860558,
+                12010.956175298805,
+                12014.940239043824,
+                12711.155378486055
+              ]
+            }
+          ],
+          "fits": [
+            {
+              "x": 300,
+              "y": 900,
+              "delay": 0,
+              "rms": 0.31383634507329705,
+              "records": [
+                {
+                  "id": "B",
+                  "matches": [
+                    {
+                      "index": 1,
+                      "target": 11480.983669457533,
+                      "observed": 11481.444332998997,
+                      "residual": 0.4606635414638731
+                    },
+                    {
+                      "index": 3,
+                      "target": 11881.183270255937,
+                      "observed": 11880.641925777332,
+                      "residual": -0.5413444786045147
+                    },
+                    {
+                      "index": 5,
+                      "target": 12580.78406865913,
+                      "observed": 12580.74222668004,
+                      "residual": -0.04184197908944043
+                    }
+                  ]
+                },
+                {
+                  "id": "M",
+                  "matches": [
+                    {
+                      "index": 1,
+                      "target": 10915.298244508294,
+                      "observed": 10915.338645418327,
+                      "residual": 0.04040091003298585
+                    },
+                    {
+                      "index": 2,
+                      "target": 11315.497845306698,
+                      "observed": 11315.737051792828,
+                      "residual": 0.23920648613056983
+                    },
+                    {
+                      "index": 5,
+                      "target": 12015.09864370989,
+                      "observed": 12014.940239043824,
+                      "residual": -0.15840466606641712
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "x": 600,
+              "y": 600,
+              "delay": 480,
+              "rms": 0.39096806820168634,
+              "records": [
+                {
+                  "id": "B",
+                  "matches": [
+                    {
+                      "index": 2,
+                      "target": 11611.370849898476,
+                      "observed": 11611.83550651956,
+                      "residual": 0.46465662108312245
+                    },
+                    {
+                      "index": 4,
+                      "target": 12011.57045069688,
+                      "observed": 12011.033099297894,
+                      "residual": -0.5373513989852654
+                    },
+                    {
+                      "index": 6,
+                      "target": 12711.171249100073,
+                      "observed": 12711.133400200602,
+                      "residual": -0.0378488994701911
+                    }
+                  ]
+                },
+                {
+                  "id": "M",
+                  "matches": [
+                    {
+                      "index": 3,
+                      "target": 11611.370849898476,
+                      "observed": 11611.553784860558,
+                      "residual": 0.18293496208207216
+                    },
+                    {
+                      "index": 4,
+                      "target": 12011.57045069688,
+                      "observed": 12010.956175298805,
+                      "residual": -0.6142753980748239
+                    },
+                    {
+                      "index": 6,
+                      "target": 12711.171249100073,
+                      "observed": 12711.155378486055,
+                      "residual": -0.01587061401733081
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "verdict": "Ambiguous",
+          "missing": [],
+          "units": "ms",
+          "locations": [
+            "300,900",
+            "600,600"
+          ]
+        }
+      },
+      "request": "9e11573e-175d-4788-abaf-4ec5ac60db92",
+      "at": "2026-12-31T10:06:59.033Z"
+    }
+  ]
+}
