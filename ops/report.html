@@ -14,7 +14,7 @@
 <h1>Which packet should travel first?</h1>
 <p>At W1 the best choice is TX. A successful hop to Bell preserves a later route to Ice. The next recommendation is WAIT after success and M after loss. The choice depends on every explorer’s copies, the remaining energy and the next window.</p>
 <table><tr><th>Opening choice</th><th>Janus points</th><th>Mirror points</th></tr><tr><td>TX</td><td>105.718</td><td>46.902</td></tr><tr><td>LOG</td><td>99.109</td><td>34.263</td></tr><tr><td>WAIT</td><td>98.740</td><td>34.263</td></tr></table>
-<p>In Mirror, waiting beats sending LOG on the energy tie-break. In Janus, LOG can still earn Provenance. With the Janus model the policy gains 28.127 expected points over greedy. One opening run evaluated 49,962 states in 239 ms with 124.4 MiB process peak RSS. This measurement covers the supplied ten windows.</p>
+<p>In Mirror, waiting beats sending LOG on the energy tie-break. In Janus, LOG can still earn Provenance. With the Janus model the policy gains 28.127 expected points over greedy. One opening run evaluated 49,962 states in 239 ms with 124.4 MiB process peak RSS. The 12-window, 24-energy test evaluated 110,822 states in 916 ms at 103 MiB peak.</p>
 <h2>What changes the decision?</h2>
 <p>On the Drift path at W3, TX leads B by 0.01672 expected points. With no Trace bonus, ICE leads TX by 0.423 points. The official Trace bonus remains 38. The constant and learned policies agree on the Drift choices, although their expected scores differ.</p>
 <p>Setting W6 to zero first changes the W3 choice to B and lowers opening Trace probability from 98.70% to 95.68%. Perfect W5 first changes W5 to M and raises opening Trace probability to 99.78%. These previews assume independent outcomes conditional on the measured links.</p>
@@ -45,8 +45,8 @@ node scripts/science-check.cjs ops/mirror-publication.json</pre>
 <h2>Reproduce on a fresh machine</h2>
 <pre>node scripts/setup.cjs
 $env:EDGE_PORT="18080"
-docker build -t nereid:frontend .
-$env:IMAGE="nereid:frontend"
+docker build --build-arg RELEASE_ID=241872-rc2 -t nereid:rc2 .
+$env:IMAGE="nereid:rc2"
 docker compose -p nereidlab up -d --no-build --wait</pre>
-<p>Open http://127.0.0.1:18080 in three sessions. Use the locally generated role passwords. See ACCEPTANCE.md for release identifiers, limitations and the AI assistance record. External review, usability feedback and approved promotion remain outstanding.</p>
+<p>Open http://127.0.0.1:18080 in three sessions. Use the locally generated role passwords. See ACCEPTANCE.md for release identifiers, limitations and the AI assistance record. Redis loss, legacy migration, rollback and a separate database instance restore passed. Human review and approved promotion remain pending.</p>
 <footer><span>NEREID / OPERATIONS</span><span>04 / 04</span></footer></section></html>

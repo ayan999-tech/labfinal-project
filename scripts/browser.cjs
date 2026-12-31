@@ -44,6 +44,7 @@ async function main() {
     const click = (p, label) =>
       p.getByText(label, { exact: true }).first().click();
     await click(pilot, "Launch dive");
+    await pilot.getByRole("button", { name: "Send TX" }).waitFor();
     await pilot.getByText(/Recommended/).waitFor();
     await click(pilot, "Set chance");
     await pilot.getByText(/Recommended . WAIT/).waitFor();
